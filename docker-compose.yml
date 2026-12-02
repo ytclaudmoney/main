@@ -1,0 +1,20 @@
+# Trading-Bot: Freqtrade im Dry-Run (Papiergeld).
+# Start:  docker compose up -d     Stopp: docker compose down
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    container_name: tradingbot
+    restart: unless-stopped
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+    env_file:
+      - .env
+    # Nur auf deinem eigenen PC erreichbar (127.0.0.1), nicht im Netzwerk.
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
+      --config /freqtrade/user_data/config.json
+      --strategy TrendFollowV1
