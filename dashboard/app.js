@@ -207,13 +207,14 @@
   async function radar(force) {
     if (!force && Date.now() - radarAt < 60000) return;
     radarAt = Date.now();
+    const base = API; // Antworten eines zwischenzeitlich abgewaehlten Bots verwerfen
     try {
-      const wl = (await call("/whitelist")).whitelist || [];
-      const openPairs = new Set((await call("/status")).map((t) => t.pair));
+      const wl = (await call("/whitelist", {}, true, base)).whitelist || [];
+      const openPairs = new Set((await call("/status", {}, true, base)).map((t) => t.pair));
       const tf = cfg.timeframe || "1d";
       const rows = await Promise.all(wl.map(async (pair) => {
         try {
-          const pc = await call(`/pair_candles?pair=${encodeURIComponent(pair)}&timeframe=${tf}&limit=3`);
+          const pc = await call(`/pair_candles?pair=${encodeURIComponent(pair)}&timeframe=${tf}&limit=3`, {}, true, base);
           const c = pc.columns || [], d = pc.data || [];
           const iC = c.indexOf("close"), iS = c.indexOf("sma"), iT = c.indexOf("tradeable");
           if (!d.length || iC < 0) return { pair };
@@ -222,6 +223,7 @@
           return { pair, close: live[iC], sma: iS >= 0 ? last[iS] : null, closedAbove: iS >= 0 ? last[iC] > last[iS] : null, open: openPairs.has(pair), watch: iT >= 0 && !live[iT] };
         } catch { return { pair }; }
       }));
+      if (base !== API) return;
       renderRadar(rows);
     } catch (e) { console.warn(e); }
   }
@@ -244,15 +246,19 @@
 
   /* ---------------- Poll ---------------- */
   async function tick() {
+    const base = API; // Antworten eines zwischenzeitlich abgewaehlten Bots verwerfen
+    const get = (p) => call(p, {}, true, base);
     try {
       const [c, bal, prof, daily, count, open, tr, perf, lg] = await Promise.all([
-        call("/show_config"), call("/balance"), call("/profit"), call("/daily?timescale=30"), call("/count"),
-        call("/status"), call("/trades?limit=200"), call("/performance"), call("/logs?limit=80"),
+        get("/show_config"), get("/balance"), get("/profit"), get("/daily?timescale=30"), get("/count"),
+        get("/status"), get("/trades?limit=200"), get("/performance"), get("/logs?limit=80"),
       ]);
+      if (base !== API) return;
       renderHeader(c); radar(); renderKpis(bal, prof, daily, count); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
       $("sync").textContent = "SYNC " + new Date().toLocaleTimeString("de-CH");
       $("sync").style.color = "";
     } catch (e) {
+      if (base !== API) return;
       $("sync").textContent = "KEINE VERBINDUNG"; $("sync").style.color = "var(--down)";
       console.warn(e);
     }
@@ -279,6 +285,7 @@
 
   $("pauseBtn").onclick = async () => {
     const target = API;
+    if (!cfg.state) { toast("Status wird noch geladen, bitte kurz warten"); return; }
     const running = cfg.state === "running";
     const ok = await confirmBox(running ? "Bot pausieren?" : "Bot starten?",
       running ? "Es werden keine neuen Trades eröffnet. Offene Positionen werden weiter verwaltet (Stop-Loss, Ausstiege)." : "Der Bot beginnt wieder, nach Einstiegssignalen zu suchen.");
@@ -295,7 +302,7 @@
   function markBot() { document.querySelectorAll("#botSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.bot === bot)); }
   document.querySelectorAll("#botSwitch button").forEach((b) => b.onclick = () => {
     if (b.dataset.bot === bot) return;
-    bot = b.dataset.bot; API = BOTS[bot]; markBot();
+    bot = b.dataset.bot; API = BOTS[bot]; cfg = {}; markBot();
     try { localStorage.setItem("bot", bot); } catch {}
     $("radarList").innerHTML = ""; $("openList").innerHTML = ""; $("histBody").innerHTML = ""; lastEquity = []; radarAt = 0;
     tick();
