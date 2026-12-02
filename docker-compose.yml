@@ -43,6 +43,9 @@ services:
 
   # ECHTGELD-Bot. Startet NUR mit:  docker compose --profile live up -d
   # Braucht .env.live mit den Binance-API-Schluesseln (ohne Auszahlungsrecht).
+  # Standard: Nur Long auf Spot. Fuer Long+Short in .env setzen:
+  #   LIVE_STRATEGY=DailySMA100LS
+  #   LIVE_MARKET_CONFIG=config.futures.btceth.json
   freqtrade-live:
     image: freqtradeorg/freqtrade:stable
     container_name: tradingbot-live
@@ -61,9 +64,9 @@ services:
       --logfile /freqtrade/user_data/logs/freqtrade-live.log
       --db-url sqlite:////freqtrade/user_data/tradesv3.live.sqlite
       --config /freqtrade/user_data/config.json
-      --config /freqtrade/user_data/config.futures.btceth.json
+      --config /freqtrade/user_data/${LIVE_MARKET_CONFIG:-config.btceth.json}
       --config /freqtrade/user_data/config.live.json
-      --strategy DailySMA100LS
+      --strategy ${LIVE_STRATEGY:-DailySMA100}
 
   # Futuristisches Dashboard: http://127.0.0.1:8090
   dashboard:

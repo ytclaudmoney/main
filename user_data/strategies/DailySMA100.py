@@ -27,6 +27,21 @@ class DailySMA100(IStrategy):
     process_only_new_candles = True
     startup_candle_count = 220
 
+    @property
+    def protections(self):
+        # Not-Stopp: ab diesem Rueckgang (z. B. 0.30 = 30 %) keine neuen Trades mehr.
+        # Nur aktiv, wenn "bot_max_drawdown" in der Konfiguration steht (Live-Betrieb).
+        dd = self.config.get("bot_max_drawdown")
+        if not dd:
+            return []
+        return [{
+            "method": "MaxDrawdown",
+            "lookback_period_candles": 365,
+            "trade_limit": 1,
+            "stop_duration_candles": 3650,
+            "max_allowed_drawdown": float(dd),
+        }]
+
     def leverage(self, pair, current_time, current_rate, proposed_leverage, max_leverage, entry_tag, side, **kwargs) -> float:
         return max(1.0, min(float(self.config.get("bot_leverage", 1)), max_leverage))
 

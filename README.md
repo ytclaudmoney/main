@@ -63,13 +63,16 @@ Hebel vervielfacht Gewinne **und** Verluste; bei 3x führt eine Gegenbewegung vo
 - Das Web-Interface ist nur auf dem eigenen PC erreichbar (127.0.0.1).
 - Live-Betrieb später nur mit API-Schlüssel **ohne Auszahlungsrecht** und IP-Beschränkung.
 
-## Echtgeld-Betrieb (Long+Short, BTC/ETH, ohne Hebel)
+## Echtgeld-Betrieb (BTC/ETH, ohne Hebel)
+
+Standard ist **Nur Long auf Spot** (`DailySMA100`). Für Long+Short auf Futures in `.env` ergänzen:
+`LIVE_STRATEGY=DailySMA100LS` und `LIVE_MARKET_CONFIG=config.futures.btceth.json`.
 
 Der Live-Bot (`freqtrade-live`) startet nur ausdrücklich und nutzt höchstens `available_capital` (300 USDT) aus `user_data/config.live.json`.
 Ab 30 % Rückgang (`bot_max_drawdown`) eröffnet er keine neuen Trades mehr.
 
-1. In Binance einen API-Schlüssel erstellen: Rechte **nur "Lesen" und "Futures"**, **keine Auszahlungen**.
+1. In Binance einen API-Schlüssel erstellen: Rechte **nur "Lesen" und "Spot-Handel"** (bzw. "Futures" bei Long+Short), **keine Auszahlungen**.
 2. `copy .env.live.example .env.live`, dann `notepad .env.live` und Schlüssel + Secret eintragen. Nie in einen Chat kopieren.
-3. Mindestens 300 USDT ins **USDⓈ-M-Futures-Wallet** übertragen.
+3. Mindestens 300 USDT ins **Spot-Wallet** (bzw. **USDⓈ-M-Futures-Wallet** bei Long+Short) übertragen.
 4. Start: `docker compose --profile live up -d` · Stopp: `docker compose --profile live stop freqtrade-live`
 5. Im Dashboard oben auf **LIVE · ECHTGELD** umschalten.
