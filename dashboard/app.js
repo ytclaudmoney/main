@@ -198,6 +198,45 @@
     g.fillStyle = `rgb(${c2})`; g.beginPath(); g.arc(ex, ey, 3.5, 0, 7); g.fill();
   }
 
+  /* Markt-Radar: Abstand Kurs zur Trendlinie der Strategie (Spalte "sma") */
+  let radarAt = 0;
+  async function radar(force) {
+    if (!force && Date.now() - radarAt < 60000) return;
+    radarAt = Date.now();
+    try {
+      const wl = (await call("/whitelist")).whitelist || [];
+      const openPairs = new Set((await call("/status")).map((t) => t.pair));
+      const tf = cfg.timeframe || "1d";
+      const rows = await Promise.all(wl.map(async (pair) => {
+        try {
+          const pc = await call(`/pair_candles?pair=${encodeURIComponent(pair)}&timeframe=${tf}&limit=3`);
+          const c = pc.columns || [], d = pc.data || [];
+          const iC = c.indexOf("close"), iS = c.indexOf("sma");
+          if (!d.length || iC < 0) return { pair };
+          // letzte ABGESCHLOSSENE Kerze ist die vorletzte Zeile
+          const last = d[Math.max(0, d.length - 2)], live = d[d.length - 1];
+          return { pair, close: live[iC], sma: iS >= 0 ? last[iS] : null, closedAbove: iS >= 0 ? last[iC] > last[iS] : null, open: openPairs.has(pair) };
+        } catch { return { pair }; }
+      }));
+      renderRadar(rows);
+    } catch (e) { console.warn(e); }
+  }
+  function renderRadar(rows) {
+    if (!rows.length) { $("radarList").innerHTML = `<div class="empty">KEINE PAARE</div>`; return; }
+    const above = rows.filter((r) => r.closedAbove).length;
+    $("radarInfo").textContent = `${above} von ${rows.length} über der Trendlinie · ${cfg.timeframe || ""}`;
+    $("radarList").innerHTML = rows.map((r) => {
+      if (r.sma == null) return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st wait">KEINE DATEN</span></div></div>`;
+      const dist = r.close / r.sma - 1;
+      const st = r.open ? ["hold", "IM TRADE"] : r.closedAbove ? ["buy", "KAUFSIGNAL"] : ["wait", "WARTEN"];
+      const w = Math.min(50, Math.abs(dist) * 150), col = dist >= 0 ? "var(--up)" : "var(--down)";
+      return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st ${st[0]}">${st[1]}</span></div>
+        <div class="px row"><span>${nf(r.close, r.close < 1 ? 6 : 2)}</span><span class="${cls(dist)}">${pct(dist, 1)}</span></div>
+        <div class="ptrack"><span class="mid"></span><i style="left:${dist >= 0 ? 50 : 50 - w}%;width:${w}%;background:${col};box-shadow:0 0 8px ${col}"></i></div>
+        <div class="dim" style="font-size:10px;margin-top:6px">Trendlinie ${nf(r.sma, r.sma < 1 ? 6 : 2)}</div></div>`;
+    }).join("");
+  }
+
   /* ---------------- Poll ---------------- */
   async function tick() {
     try {
@@ -205,7 +244,7 @@
         call("/show_config"), call("/balance"), call("/profit"), call("/daily?timescale=30"), call("/count"),
         call("/status"), call("/trades?limit=200"), call("/performance"), call("/logs?limit=80"),
       ]);
-      renderHeader(c); renderKpis(bal, prof, daily, count); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
+      renderHeader(c); radar(); renderKpis(bal, prof, daily, count); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
       $("sync").textContent = "SYNC " + new Date().toLocaleTimeString("de-CH");
       $("sync").style.color = "";
     } catch (e) {
@@ -332,7 +371,7 @@
       const sumClosed = closed.reduce((a, t) => a + t.profit_abs, 0);
       const lo = liveOpen(), sumOpen = lo.reduce((a, t) => a + t.profit_abs, 0);
       switch (p) {
-        case "/show_config": return { dry_run: true, state, strategy: "TrendFollowV1", timeframe: "1h", trading_mode: "spot", exchange: "binance", stake_currency: "USDT", max_open_trades: 4 };
+        case "/show_config": return { dry_run: true, state, strategy: "DailySMA100", timeframe: "1d", trading_mode: "spot", exchange: "binance", stake_currency: "USDT", max_open_trades: 4 };
         case "/balance": { const t = 1000 + sumClosed + sumOpen; return { total: t, total_bot: t, value: t * 0.8, symbol: "CHF", stake: "USDT" }; }
         case "/profit": { const w = closed.filter((t) => t.profit_abs > 0).length; return { profit_all_coin: sumClosed + sumOpen, profit_all_ratio: (sumClosed + sumOpen) / 1000, winning_trades: w, losing_trades: closed.length - w, max_drawdown: 0.067, max_drawdown_abs: 71.4 }; }
         case "/daily": return daily();
@@ -341,6 +380,14 @@
         case "/trades": return { trades: closed, total_trades: closed.length };
         case "/performance": { const m = {}; closed.forEach((t) => { m[t.pair] ??= { pair: t.pair, profit_abs: 0, count: 0 }; m[t.pair].profit_abs += t.profit_abs; m[t.pair].count++; }); return Object.values(m).sort((a, b) => b.profit_abs - a.profit_abs); }
         case "/logs": return { logs: logs.slice() };
+        case "/whitelist": return { whitelist: ["BTC/USDT", "ETH/USDT", "SOL/USDT", "DOGE/USDT", "PEPE/USDT", "XRP/USDT"] };
+        case "/pair_candles": {
+          const pair = decodeURIComponent(path.split("pair=")[1].split("&")[0]);
+          const base = { "BTC/USDT": 96500, "ETH/USDT": 3550, "SOL/USDT": 212, "DOGE/USDT": 0.31, "PEPE/USDT": 0.0000182, "XRP/USDT": 2.31 }[pair] || 1;
+          const off = { "BTC/USDT": 0.08, "ETH/USDT": 0.03, "SOL/USDT": -0.04, "DOGE/USDT": 0.21, "PEPE/USDT": -0.17, "XRP/USDT": -0.01 }[pair] || 0;
+          const sma = base / (1 + off);
+          return { columns: ["date", "close", "sma"], data: [[0, base * 0.99, sma], [1, base, sma]] };
+        }
         case "/pause": state = "paused"; addLog("Bot pausiert, keine neuen Einstiege", "WARNING"); return {};
         case "/start": state = "running"; addLog("Bot gestartet"); return {};
         case "/stop": state = "stopped"; addLog("Bot gestoppt", "WARNING"); return {};
