@@ -1,7 +1,7 @@
 /* Trading Core Dashboard – spricht mit der Freqtrade-REST-API (ueber /api/v1). */
 (() => {
   "use strict";
-  const BOTS = { main: "/api/v1", ls: "/ls/api/v1" };
+  const BOTS = { main: "/api/v1", ls: "/ls/api/v1", live: "/live/api/v1" };
   let bot = (() => { try { return localStorage.getItem("bot") || "main"; } catch { return "main"; } })();
   if (!BOTS[bot]) bot = "main";
   let API = BOTS[bot];

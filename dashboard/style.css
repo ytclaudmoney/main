@@ -152,3 +152,5 @@ input:focus{box-shadow:var(--glow);border-color:var(--cyan)}
 .botsw button{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.12em;font-weight:700;padding:8px 12px;border:0;background:transparent;color:var(--dim);cursor:pointer;transition:.2s}
 .botsw button.on{background:linear-gradient(90deg,rgba(0,229,255,.22),rgba(138,92,255,.22));color:#fff;text-shadow:var(--glow)}
 .rc .st.sell{color:var(--mag);border-color:var(--mag);box-shadow:0 0 10px rgba(255,43,214,.35)}
+.botsw button.live{color:#ff7a99}
+.botsw button.live.on{background:linear-gradient(90deg,rgba(255,61,110,.35),rgba(255,43,214,.25));color:#fff;text-shadow:0 0 12px rgba(255,61,110,.8)}

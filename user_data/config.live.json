@@ -1,0 +1,9 @@
+{
+  "_hinweis": "ECHTGELD. Wird nur vom Dienst freqtrade-live geladen. Der Bot nutzt hoechstens available_capital USDT, egal wie viel auf dem Konto liegt.",
+  "bot_name": "TradingBot-LIVE",
+  "dry_run": false,
+  "available_capital": 300,
+  "bot_max_drawdown": 0.30,
+  "entry_pricing": { "price_side": "other", "use_order_book": true, "order_book_top": 1 },
+  "exit_pricing": { "price_side": "other", "use_order_book": true, "order_book_top": 1 }
+}

@@ -41,6 +41,30 @@ services:
       --config /freqtrade/user_data/config.futures.btceth.json
       --strategy DailySMA100LS
 
+  # ECHTGELD-Bot. Startet NUR mit:  docker compose --profile live up -d
+  # Braucht .env.live mit den Binance-API-Schluesseln (ohne Auszahlungsrecht).
+  freqtrade-live:
+    image: freqtradeorg/freqtrade:stable
+    container_name: tradingbot-live
+    restart: unless-stopped
+    profiles: ["live"]
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+    env_file:
+      - path: .env
+      - path: .env.live
+        required: false
+    ports:
+      - "127.0.0.1:8082:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade-live.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.live.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/user_data/config.futures.btceth.json
+      --config /freqtrade/user_data/config.live.json
+      --strategy DailySMA100LS
+
   # Futuristisches Dashboard: http://127.0.0.1:8090
   dashboard:
     image: nginx:alpine
