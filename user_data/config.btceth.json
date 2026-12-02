@@ -1,0 +1,5 @@
+{
+  "_hinweis": "Zusatz fuer Tages-Strategien: nur BTC und ETH, je halbes Konto.",
+  "max_open_trades": 2,
+  "exchange": { "pair_whitelist": ["BTC/USDT", "ETH/USDT"] }
+}
