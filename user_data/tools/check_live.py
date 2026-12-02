@@ -19,7 +19,8 @@ try:
     usdt = bal.get("USDT", {})
     print(f"Futures-Wallet USDT: gesamt {usdt.get('total')}, frei {usdt.get('free')}")
     if (usdt.get("free") or 0) < 250:
-        print("WARNUNG: weniger als 250 USDT frei im USDS-M-Futures-Wallet.")
+        print("FEHLT: weniger als 250 USDT frei im USDS-M-Futures-Wallet. Bitte USDT dorthin uebertragen.")
+        ok = False
 except Exception as e:  # noqa: BLE001
     print(f"FEHLER beim Kontostand: {type(e).__name__}: {e}")
     sys.exit(1)
