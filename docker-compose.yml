@@ -15,9 +15,10 @@ services:
     command: >
       trade
       --logfile /freqtrade/user_data/logs/freqtrade.log
-      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.daily.sqlite
       --config /freqtrade/user_data/config.json
-      --strategy TrendFollowV1
+      --config /freqtrade/user_data/config.btceth.json
+      --strategy DailySMA100
 
   # Futuristisches Dashboard: http://127.0.0.1:8090
   dashboard:

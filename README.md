@@ -2,8 +2,19 @@
 
 Autonomer Krypto-Trading-Bot auf Basis von [Freqtrade](https://www.freqtrade.io/) (Open Source, Python).
 
-**Status:** Schritt 1 (Fundament). Läuft ausschließlich im **Dry-Run** mit 1000 USDT Spielgeld.
-Die Startstrategie `TrendFollowV1` ist **nicht validiert**, sie wird in Schritt 2 getestet und ersetzt.
+**Status:** Papier-Trading (Dry-Run, 1000 USDT Spielgeld) mit `DailySMA100` auf BTC/ETH.
+
+## Backtest-Ergebnisse (Gebühr 0,15 %, 1000 USDT Start)
+
+| Strategie | 2023–2024 | 2025–heute | Max. Rückgang |
+|---|---|---|---|
+| Markt (Ø der Paare) | +325 % / +570 %* | −44 % / −51 %* | |
+| **DailySMA100 (BTC/ETH)** | **+125 %** | **+16 %** | **22 %** |
+| DailyDonchian20 (BTC/ETH) | +72 % | −28 % | 38 % |
+| TrendFollowV1 / V2, RegimeTrend4h, DonchianBreakout (6 Paare) | −12 bis −46 % | −23 bis −49 % | 41–51 % |
+| ScalpMeanRev5m, 0,15 % / 0 % Gebühr | −87 % / +77 % | −77 % / −9 % | 87 % / 15 % |
+
+\* BTC/ETH bzw. 6 Paare. Vergangene Ergebnisse sind keine Garantie.
 
 ## Fahrplan
 
