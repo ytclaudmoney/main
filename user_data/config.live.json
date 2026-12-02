@@ -3,7 +3,26 @@
   "bot_name": "TradingBot-LIVE",
   "dry_run": false,
   "available_capital": 200,
-  "bot_max_drawdown": 0.30,
-  "entry_pricing": { "price_side": "other", "use_order_book": true, "order_book_top": 1 },
-  "exit_pricing": { "price_side": "other", "use_order_book": true, "order_book_top": 1 }
+  "bot_max_drawdown": 0.3,
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "_hinweis_stopp": "Stopp liegt direkt bei Binance (Futures: STOP_MARKET), greift auch wenn der Bot offline ist. Fuer Spot-Live muesste 'stoploss' auf 'limit' stehen.",
+  "order_types": {
+    "entry": "limit",
+    "exit": "limit",
+    "emergency_exit": "market",
+    "force_entry": "market",
+    "force_exit": "market",
+    "stoploss": "market",
+    "stoploss_on_exchange": true,
+    "stoploss_on_exchange_interval": 60
+  }
 }
