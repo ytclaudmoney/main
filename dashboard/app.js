@@ -40,13 +40,14 @@
     return true;
   }
 
-  async function call(path, opts = {}, retry = true) {
+  // base: API-Basis des Bots; Aktionen uebergeben sie fest, damit ein Bot-Wechsel waehrenddessen nichts umleitet
+  async function call(path, opts = {}, retry = true, base = API) {
     if (demo) return Demo.call(path, opts);
-    const r = await fetch(API + path, {
+    const r = await fetch(base + path, {
       ...opts,
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + store.get("at"), ...(opts.headers || {}) },
     });
-    if (r.status === 401 && retry && (await refresh())) return call(path, opts, false);
+    if (r.status === 401 && retry && (await refresh())) return call(path, opts, false, base);
     if (r.status === 401) { logout(); throw new Error("Sitzung abgelaufen"); }
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
@@ -277,16 +278,18 @@
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), 3500); }
 
   $("pauseBtn").onclick = async () => {
+    const target = API;
     const running = cfg.state === "running";
     const ok = await confirmBox(running ? "Bot pausieren?" : "Bot starten?",
       running ? "Es werden keine neuen Trades eröffnet. Offene Positionen werden weiter verwaltet (Stop-Loss, Ausstiege)." : "Der Bot beginnt wieder, nach Einstiegssignalen zu suchen.");
     if (!ok) return;
-    try { await call(running ? "/pause" : "/start", { method: "POST" }); toast(running ? "Bot pausiert" : "Bot gestartet"); tick(); } catch (e) { toast("Fehler: " + e.message); }
+    try { await call(running ? "/pause" : "/start", { method: "POST" }, true, target); toast(running ? "Bot pausiert" : "Bot gestartet"); tick(); } catch (e) { toast("Fehler: " + e.message); }
   };
   $("killBtn").onclick = async () => {
+    const target = API;
     const ok = await confirmBox("NOT-AUS auslösen?", "Alle offenen Positionen werden sofort zum Marktpreis geschlossen und der Bot wird gestoppt. Das kann Verluste realisieren.");
     if (!ok) return;
-    try { await call("/forceexit", { method: "POST", body: JSON.stringify({ tradeid: "all" }) }); await call("/stop", { method: "POST" }); toast("Not-Aus ausgeführt"); tick(); } catch (e) { toast("Fehler: " + e.message); }
+    try { await call("/forceexit", { method: "POST", body: JSON.stringify({ tradeid: "all" }) }, true, target); await call("/stop", { method: "POST" }, true, target); toast("Not-Aus ausgeführt"); tick(); } catch (e) { toast("Fehler: " + e.message); }
   };
   $("logoutBtn").onclick = logout;
   function markBot() { document.querySelectorAll("#botSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.bot === bot)); }
