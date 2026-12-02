@@ -4,6 +4,8 @@ Aufruf:  docker compose --profile live run --rm --entrypoint python freqtrade-li
 import os
 import sys
 
+import json
+
 import ccxt
 
 key = os.environ.get("FREQTRADE__EXCHANGE__KEY", "")
@@ -12,14 +14,19 @@ if not key or not secret:
     print("FEHLER: Kein API-Schluessel in .env.live gefunden.")
     sys.exit(1)
 
+try:
+    need = float(json.load(open("/freqtrade/user_data/config.live.json"))["available_capital"])
+except Exception:  # noqa: BLE001
+    need = 200.0
+
 ex = ccxt.binanceusdm({"apiKey": key, "secret": secret, "enableRateLimit": True})
 ok = True
 try:
     bal = ex.fetch_balance()
     usdt = bal.get("USDT", {})
     print(f"Futures-Wallet USDT: gesamt {usdt.get('total')}, frei {usdt.get('free')}")
-    if (usdt.get("free") or 0) < 250:
-        print("FEHLT: weniger als 250 USDT frei im USDS-M-Futures-Wallet. Bitte USDT dorthin uebertragen.")
+    if (usdt.get("free") or 0) < need:
+        print(f"FEHLT: weniger als {need:.0f} USDT frei im USDS-M-Futures-Wallet. Bitte USDT dorthin uebertragen.")
         ok = False
 except Exception as e:  # noqa: BLE001
     print(f"FEHLER beim Kontostand: {type(e).__name__}: {e}")
