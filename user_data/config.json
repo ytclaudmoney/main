@@ -1,0 +1,58 @@
+{
+  "bot_name": "TradingBot",
+  "dry_run": true,
+  "dry_run_wallet": 1000,
+  "stake_currency": "USDT",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.95,
+  "max_open_trades": 4,
+  "fiat_display_currency": "CHF",
+  "trading_mode": "spot",
+  "cancel_open_orders_on_exit": false,
+  "unfilledtimeout": { "entry": 10, "exit": 10, "unit": "minutes" },
+  "entry_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1,
+    "price_last_balance": 0.0,
+    "check_depth_of_market": { "enabled": false, "bids_to_ask_delta": 1 }
+  },
+  "exit_pricing": {
+    "price_side": "same",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exchange": {
+    "name": "binance",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {},
+    "ccxt_async_config": {},
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT",
+      "SOL/USDT",
+      "BNB/USDT",
+      "XRP/USDT",
+      "ADA/USDT"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [{ "method": "StaticPairList" }],
+  "telegram": { "enabled": false, "token": "", "chat_id": "" },
+  "api_server": {
+    "enabled": true,
+    "listen_ip_address": "0.0.0.0",
+    "listen_port": 8080,
+    "verbosity": "error",
+    "enable_openapi": false,
+    "jwt_secret_key": "PLATZHALTER_wird_aus_env_Datei_ueberschrieben",
+    "ws_token": "PLATZHALTER_wird_aus_env_Datei_ueberschrieben",
+    "CORS_origins": ["http://localhost:5173", "http://127.0.0.1:5173"],
+    "username": "PLATZHALTER_wird_aus_env_Datei_ueberschrieben",
+    "password": "PLATZHALTER_wird_aus_env_Datei_ueberschrieben"
+  },
+  "initial_state": "running",
+  "force_entry_enable": false,
+  "internals": { "process_throttle_secs": 5 }
+}

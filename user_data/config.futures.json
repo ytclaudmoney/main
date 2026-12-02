@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Optionaler Zusatz fuer Futures mit Hebel. Erst nutzen, wenn die Strategie mit 1x nachweislich profitabel ist.",
+  "trading_mode": "futures",
+  "margin_mode": "isolated",
+  "bot_leverage": 1,
+  "exchange": {
+    "pair_whitelist": [
+      "BTC/USDT:USDT",
+      "ETH/USDT:USDT",
+      "SOL/USDT:USDT",
+      "BNB/USDT:USDT",
+      "XRP/USDT:USDT",
+      "ADA/USDT:USDT"
+    ]
+  }
+}
