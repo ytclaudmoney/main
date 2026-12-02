@@ -7,3 +7,4 @@ user_data/hyperopt_results/
 user_data/plot/
 __pycache__/
 *.pyc
+user_data/backtest_reports/
