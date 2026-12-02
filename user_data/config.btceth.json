@@ -1,5 +1,12 @@
 {
-  "_hinweis": "Zusatz fuer Tages-Strategien: nur BTC und ETH, je halbes Konto.",
+  "_hinweis": "Gehandelt wird nur BTC/ETH (bot_trade_pairs), je halbes Konto. Die uebrigen Coins werden nur beobachtet (Markt-Radar), da sie den Backtest 2025-heute nicht bestanden haben.",
   "max_open_trades": 2,
-  "exchange": { "pair_whitelist": ["BTC/USDT", "ETH/USDT"] }
+  "bot_trade_pairs": ["BTC/USDT", "ETH/USDT"],
+  "exchange": {
+    "pair_whitelist": [
+      "BTC/USDT", "ETH/USDT", "SOL/USDT", "BNB/USDT", "XRP/USDT", "ADA/USDT",
+      "AVAX/USDT", "LINK/USDT",
+      "DOGE/USDT", "SHIB/USDT", "PEPE/USDT", "WIF/USDT", "BONK/USDT", "FLOKI/USDT"
+    ]
+  }
 }

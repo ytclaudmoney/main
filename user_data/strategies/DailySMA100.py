@@ -6,6 +6,9 @@ Einfachste belegte Regel der Trendfolge ("Time-Series Momentum"):
 - Verkaufen, wenn er darunter schliesst.
 - Notfall-Stop -20 % gegen Crashs innerhalb weniger Tage.
 Ein einziger Parameter (100), NICHT optimiert. Wenige Trades -> Gebuehren fast egal.
+
+Gehandelt werden nur Paare aus "bot_trade_pairs" (Konfiguration). Alle anderen Paare der
+Whitelist werden nur beobachtet (Markt-Radar), weil sie im Backtest 2025-heute verloren haben.
 """
 import talib.abstract as ta
 from pandas import DataFrame
@@ -29,10 +32,15 @@ class DailySMA100(IStrategy):
 
     def populate_indicators(self, dataframe: DataFrame, metadata: dict) -> DataFrame:
         dataframe["sma"] = ta.SMA(dataframe, timeperiod=100)
+        allowed = self.config.get("bot_trade_pairs")
+        dataframe["tradeable"] = int(allowed is None or metadata["pair"] in allowed)
         return dataframe
 
     def populate_entry_trend(self, dataframe: DataFrame, metadata: dict) -> DataFrame:
-        dataframe.loc[(dataframe["close"] > dataframe["sma"]) & (dataframe["volume"] > 0), "enter_long"] = 1
+        dataframe.loc[
+            (dataframe["tradeable"] == 1) & (dataframe["close"] > dataframe["sma"]) & (dataframe["volume"] > 0),
+            "enter_long",
+        ] = 1
         return dataframe
 
     def populate_exit_trend(self, dataframe: DataFrame, metadata: dict) -> DataFrame:

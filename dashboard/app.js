@@ -211,11 +211,11 @@
         try {
           const pc = await call(`/pair_candles?pair=${encodeURIComponent(pair)}&timeframe=${tf}&limit=3`);
           const c = pc.columns || [], d = pc.data || [];
-          const iC = c.indexOf("close"), iS = c.indexOf("sma");
+          const iC = c.indexOf("close"), iS = c.indexOf("sma"), iT = c.indexOf("tradeable");
           if (!d.length || iC < 0) return { pair };
           // letzte ABGESCHLOSSENE Kerze ist die vorletzte Zeile
           const last = d[Math.max(0, d.length - 2)], live = d[d.length - 1];
-          return { pair, close: live[iC], sma: iS >= 0 ? last[iS] : null, closedAbove: iS >= 0 ? last[iC] > last[iS] : null, open: openPairs.has(pair) };
+          return { pair, close: live[iC], sma: iS >= 0 ? last[iS] : null, closedAbove: iS >= 0 ? last[iC] > last[iS] : null, open: openPairs.has(pair), watch: iT >= 0 && !live[iT] };
         } catch { return { pair }; }
       }));
       renderRadar(rows);
@@ -225,10 +225,11 @@
     if (!rows.length) { $("radarList").innerHTML = `<div class="empty">KEINE PAARE</div>`; return; }
     const above = rows.filter((r) => r.closedAbove).length;
     $("radarInfo").textContent = `${above} von ${rows.length} über der Trendlinie · ${cfg.timeframe || ""}`;
+    rows = rows.slice().sort((a, b) => (a.watch === b.watch ? 0 : a.watch ? 1 : -1));
     $("radarList").innerHTML = rows.map((r) => {
       if (r.sma == null) return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st wait">KEINE DATEN</span></div></div>`;
       const dist = r.close / r.sma - 1;
-      const st = r.open ? ["hold", "IM TRADE"] : r.closedAbove ? ["buy", "KAUFSIGNAL"] : ["wait", "WARTEN"];
+      const st = r.open ? ["hold", "IM TRADE"] : r.watch ? ["wait", r.closedAbove ? "TREND ↑ · NUR BEOBACHTEN" : "NUR BEOBACHTEN"] : r.closedAbove ? ["buy", "KAUFSIGNAL"] : ["wait", "WARTEN"];
       const w = Math.min(50, Math.abs(dist) * 150), col = dist >= 0 ? "var(--up)" : "var(--down)";
       return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st ${st[0]}">${st[1]}</span></div>
         <div class="px row"><span>${nf(r.close, r.close < 1 ? 6 : 2)}</span><span class="${cls(dist)}">${pct(dist, 1)}</span></div>
@@ -386,7 +387,8 @@
           const base = { "BTC/USDT": 96500, "ETH/USDT": 3550, "SOL/USDT": 212, "DOGE/USDT": 0.31, "PEPE/USDT": 0.0000182, "XRP/USDT": 2.31 }[pair] || 1;
           const off = { "BTC/USDT": 0.08, "ETH/USDT": 0.03, "SOL/USDT": -0.04, "DOGE/USDT": 0.21, "PEPE/USDT": -0.17, "XRP/USDT": -0.01 }[pair] || 0;
           const sma = base / (1 + off);
-          return { columns: ["date", "close", "sma"], data: [[0, base * 0.99, sma], [1, base, sma]] };
+          const t = ["BTC/USDT", "ETH/USDT"].includes(pair) ? 1 : 0;
+          return { columns: ["date", "close", "sma", "tradeable"], data: [[0, base * 0.99, sma, t], [1, base, sma, t]] };
         }
         case "/pause": state = "paused"; addLog("Bot pausiert, keine neuen Einstiege", "WARNING"); return {};
         case "/start": state = "running"; addLog("Bot gestartet"); return {};
