@@ -20,6 +20,27 @@ services:
       --config /freqtrade/user_data/config.btceth.json
       --strategy DailySMA100
 
+  # Zweiter Papier-Bot zum Vergleich: Long+Short (Futures, 1x Hebel), nur Dry-Run.
+  freqtrade-ls:
+    image: freqtradeorg/freqtrade:stable
+    container_name: tradingbot-ls
+    restart: unless-stopped
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+    env_file:
+      - .env
+    environment:
+      - FREQTRADE__BOT_NAME=TradingBot-LongShort
+    ports:
+      - "127.0.0.1:8081:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade-ls.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.ls.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/user_data/config.futures.btceth.json
+      --strategy DailySMA100LS
+
   # Futuristisches Dashboard: http://127.0.0.1:8090
   dashboard:
     image: nginx:alpine
@@ -27,6 +48,7 @@ services:
     restart: unless-stopped
     depends_on:
       - freqtrade
+      - freqtrade-ls
     volumes:
       - "./dashboard:/usr/share/nginx/html:ro"
       - "./dashboard/nginx.conf:/etc/nginx/conf.d/default.conf:ro"

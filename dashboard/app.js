@@ -1,7 +1,10 @@
 /* Trading Core Dashboard – spricht mit der Freqtrade-REST-API (ueber /api/v1). */
 (() => {
   "use strict";
-  const API = "/api/v1";
+  const BOTS = { main: "/api/v1", ls: "/ls/api/v1" };
+  let bot = (() => { try { return localStorage.getItem("bot") || "main"; } catch { return "main"; } })();
+  if (!BOTS[bot]) bot = "main";
+  let API = BOTS[bot];
   const POLL_MS = 5000;
   const $ = (id) => document.getElementById(id);
 
@@ -229,7 +232,7 @@
     $("radarList").innerHTML = rows.map((r) => {
       if (r.sma == null) return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st wait">KEINE DATEN</span></div></div>`;
       const dist = r.close / r.sma - 1;
-      const st = r.open ? ["hold", "IM TRADE"] : r.watch ? ["wait", r.closedAbove ? "TREND ↑ · NUR BEOBACHTEN" : "NUR BEOBACHTEN"] : r.closedAbove ? ["buy", "KAUFSIGNAL"] : ["wait", "WARTEN"];
+      const st = r.open ? ["hold", "IM TRADE"] : (cfg.short_allowed && !r.closedAbove && !r.watch) ? ["sell", "SHORT-SIGNAL"] : r.watch ? ["wait", r.closedAbove ? "TREND ↑ · NUR BEOBACHTEN" : "NUR BEOBACHTEN"] : r.closedAbove ? ["buy", "KAUFSIGNAL"] : ["wait", "WARTEN"];
       const w = Math.min(50, Math.abs(dist) * 150), col = dist >= 0 ? "var(--up)" : "var(--down)";
       return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st ${st[0]}">${st[1]}</span></div>
         <div class="px row"><span>${nf(r.close, r.close < 1 ? 6 : 2)}</span><span class="${cls(dist)}">${pct(dist, 1)}</span></div>
@@ -286,6 +289,15 @@
     try { await call("/forceexit", { method: "POST", body: JSON.stringify({ tradeid: "all" }) }); await call("/stop", { method: "POST" }); toast("Not-Aus ausgeführt"); tick(); } catch (e) { toast("Fehler: " + e.message); }
   };
   $("logoutBtn").onclick = logout;
+  function markBot() { document.querySelectorAll("#botSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.bot === bot)); }
+  document.querySelectorAll("#botSwitch button").forEach((b) => b.onclick = () => {
+    if (b.dataset.bot === bot) return;
+    bot = b.dataset.bot; API = BOTS[bot]; markBot();
+    try { localStorage.setItem("bot", bot); } catch {}
+    $("radarList").innerHTML = ""; $("openList").innerHTML = ""; $("histBody").innerHTML = ""; lastEquity = []; radarAt = 0;
+    tick();
+  });
+  markBot();
   $("loginForm").onsubmit = async (e) => {
     e.preventDefault(); $("loginErr").textContent = "";
     try { await login($("lu").value, $("lp").value); demo = false; start(); } catch (err) { $("loginErr").textContent = err.message.includes("fetch") ? "Bot nicht erreichbar" : err.message; }
