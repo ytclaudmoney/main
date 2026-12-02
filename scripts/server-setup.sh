@@ -36,4 +36,6 @@ dpkg-reconfigure -f noninteractive unattended-upgrades
 timedatectl set-timezone Europe/Zurich
 
 mkdir -p /opt/tradingbot
+# Hinweis: Nach dem Kopieren des Bot-Ordners: chown -R 1000:1000 /opt/tradingbot/user_data
+# (Freqtrade-Container laeuft als ftuser, uid 1000)
 echo "FERTIG: Docker $(docker --version)"

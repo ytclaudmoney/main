@@ -25,8 +25,9 @@ try:
     bal = ex.fetch_balance()
     usdt = bal.get("USDT", {})
     print(f"Futures-Wallet USDT: gesamt {usdt.get('total')}, frei {usdt.get('free')}")
-    if (usdt.get("free") or 0) < need:
-        print(f"FEHLT: weniger als {need:.0f} USDT frei im USDS-M-Futures-Wallet. Bitte USDT dorthin uebertragen.")
+    # "total" enthaelt auch die Margin offener Positionen (wichtig beim Umzug mit offenen Trades)
+    if (usdt.get("total") or 0) < need:
+        print(f"FEHLT: weniger als {need:.0f} USDT im USDS-M-Futures-Wallet. Bitte USDT dorthin uebertragen.")
         ok = False
 except Exception as e:  # noqa: BLE001
     print(f"FEHLER beim Kontostand: {type(e).__name__}: {e}")
