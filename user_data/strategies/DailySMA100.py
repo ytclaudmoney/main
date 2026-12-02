@@ -25,13 +25,13 @@ class DailySMA100(IStrategy):
     stoploss = -0.20
     use_exit_signal = True
     process_only_new_candles = True
-    startup_candle_count = 120
+    startup_candle_count = 220
 
     def leverage(self, pair, current_time, current_rate, proposed_leverage, max_leverage, entry_tag, side, **kwargs) -> float:
         return max(1.0, min(float(self.config.get("bot_leverage", 1)), max_leverage))
 
     def populate_indicators(self, dataframe: DataFrame, metadata: dict) -> DataFrame:
-        dataframe["sma"] = ta.SMA(dataframe, timeperiod=100)
+        dataframe["sma"] = ta.SMA(dataframe, timeperiod=int(self.config.get("bot_sma_period", 100)))
         allowed = self.config.get("bot_trade_pairs")
         dataframe["tradeable"] = int(allowed is None or metadata["pair"] in allowed)
         return dataframe
