@@ -57,6 +57,12 @@ services:
       - path: .env
       - path: .env.live
         required: false
+      # Telegram-Benachrichtigungen (nur Live-Bot). Datei enthaelt:
+      #   FREQTRADE__TELEGRAM__ENABLED=true
+      #   FREQTRADE__TELEGRAM__TOKEN=...   (vom BotFather, geheim)
+      #   FREQTRADE__TELEGRAM__CHAT_ID=...
+      - path: .env.telegram
+        required: false
     ports:
       - "127.0.0.1:8082:8080"
     command: >
