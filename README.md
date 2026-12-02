@@ -32,7 +32,9 @@ Die Startstrategie `TrendFollowV1` ist **nicht validiert**, sie wird in Schritt 
    docker compose logs -f
    ```
    (`Strg+C` beendet nur die Log-Anzeige, der Bot läuft weiter.)
-5. Kontrolle im Browser: http://127.0.0.1:8080 (Login mit Benutzer/Passwort aus `.env`).
+5. **Dashboard** im Browser: http://127.0.0.1:8090 (Login mit Benutzer/Passwort aus `.env`).
+   Das Standard-Interface von Freqtrade (FreqUI) gibt es zusätzlich unter http://127.0.0.1:8080.
+   Vorschau mit Testdaten ohne laufenden Bot: http://127.0.0.1:8090/?demo=1
 6. Bot stoppen: `docker compose down`
 
 Der Bot handelt nur, solange der PC an ist und Docker Desktop läuft.

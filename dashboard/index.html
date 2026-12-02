@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Core</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="scan"></div>
+
+<!-- LOGIN -->
+<section id="login" class="login hidden">
+  <div class="login-box panel">
+    <div class="logo big"><span class="hex"></span>TRADING<b>CORE</b></div>
+    <p class="muted">Verbindung zum Bot herstellen</p>
+    <form id="loginForm">
+      <label>Benutzer<input id="lu" autocomplete="username" required></label>
+      <label>Passwort<input id="lp" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">VERBINDEN</button>
+      <p id="loginErr" class="err"></p>
+    </form>
+    <button class="btn ghost small" id="demoBtn">Demo mit Testdaten ansehen</button>
+  </div>
+</section>
+
+<!-- APP -->
+<main id="app" class="hidden">
+  <header class="top">
+    <div class="logo"><span class="hex"></span>TRADING<b>CORE</b></div>
+    <div class="badges">
+      <span id="modeBadge" class="badge">DRY-RUN</span>
+      <span id="stateBadge" class="badge"><i class="dot"></i><span>…</span></span>
+      <span id="stratBadge" class="badge dim">…</span>
+      <span id="demoBadge" class="badge warn hidden">DEMO-DATEN</span>
+    </div>
+    <div class="top-right">
+      <span id="clock" class="mono"></span>
+      <span id="sync" class="mono dim"></span>
+      <button class="btn small" id="pauseBtn">PAUSE</button>
+      <button class="btn small danger" id="killBtn">NOT-AUS</button>
+      <button class="btn small ghost" id="logoutBtn" title="Abmelden">⏻</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi panel"><h3>Kontostand</h3><div class="v" id="kBal">–</div><div class="s" id="kBalF">–</div></div>
+    <div class="kpi panel"><h3>Gesamt P/L</h3><div class="v" id="kPl">–</div><div class="s" id="kPlP">–</div></div>
+    <div class="kpi panel"><h3>Heute</h3><div class="v" id="kDay">–</div><div class="s" id="kDayN">–</div></div>
+    <div class="kpi panel"><h3>Trefferquote</h3><div class="v" id="kWin">–</div><div class="s" id="kWinN">–</div></div>
+    <div class="kpi panel"><h3>Offene Trades</h3><div class="v" id="kOpen">–</div><div class="s" id="kOpenS">–</div></div>
+    <div class="kpi panel"><h3>Max. Drawdown</h3><div class="v" id="kDd">–</div><div class="s" id="kDdA">–</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel equity">
+      <div class="ph"><h2>Kontoverlauf</h2><span class="dim mono" id="eqRange">30 Tage</span></div>
+      <canvas id="eq"></canvas>
+    </div>
+
+    <div class="panel open">
+      <div class="ph"><h2>Offene Positionen</h2><span class="dim mono" id="openCount"></span></div>
+      <div id="openList" class="list"></div>
+    </div>
+
+    <div class="panel hist">
+      <div class="ph"><h2>Trade-Verlauf</h2><span class="dim mono" id="histCount"></span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Paar</th><th>Eröffnet</th><th>Dauer</th><th>Grund</th><th class="r">P/L</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel perf">
+      <div class="ph"><h2>Ergebnis je Paar</h2></div>
+      <div id="perfList"></div>
+    </div>
+
+    <div class="panel log">
+      <div class="ph"><h2>Bot-Protokoll</h2><span class="dim mono">live</span></div>
+      <div id="logBox" class="term"></div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="panel modal-box">
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <div class="mbtns">
+      <button class="btn ghost" id="mNo">Abbrechen</button>
+      <button class="btn danger" id="mYes">Bestätigen</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

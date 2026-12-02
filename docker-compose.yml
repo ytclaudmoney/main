@@ -18,3 +18,16 @@ services:
       --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
       --config /freqtrade/user_data/config.json
       --strategy TrendFollowV1
+
+  # Futuristisches Dashboard: http://127.0.0.1:8090
+  dashboard:
+    image: nginx:alpine
+    container_name: tradingbot-dashboard
+    restart: unless-stopped
+    depends_on:
+      - freqtrade
+    volumes:
+      - "./dashboard:/usr/share/nginx/html:ro"
+      - "./dashboard/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+    ports:
+      - "127.0.0.1:8090:80"
