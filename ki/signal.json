@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "erstellt": "2026-12-03T00:00:00Z",
+  "positionen": {
+    "BTC": { "richtung": "flat", "grund": "Startzustand" },
+    "ETH": { "richtung": "flat", "grund": "Startzustand" }
+  },
+  "zusammenfassung": "Startzustand: noch keine KI-Entscheidung."
+}
