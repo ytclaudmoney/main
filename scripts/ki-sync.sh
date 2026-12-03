@@ -14,10 +14,12 @@ curl -fsS -m 30 -H 'Cache-Control: no-cache' "$URL?t=$(date +%s)" -o "$TMP"
 # Pruefen, bevor der Bot es sieht: gueltiges JSON, bekannte Werte, Grenzen eingehalten.
 python3 - "$TMP" <<'PY'
 import json, sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 d = json.load(open(sys.argv[1], encoding="utf-8"))
 assert d.get("version") == 1, "version"
-datetime.fromisoformat(d["erstellt"].replace("Z", "+00:00"))
+ts = datetime.fromisoformat(d["erstellt"].replace("Z", "+00:00"))
+assert ts.tzinfo is not None, "Zeitzone fehlt"
+assert ts <= datetime.now(timezone.utc) + timedelta(minutes=5), "Zeit in der Zukunft"
 pos = d["positionen"]
 assert set(pos) <= {"BTC", "ETH"}, "nur BTC/ETH"
 for c, p in pos.items():
