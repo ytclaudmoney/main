@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-03T13:05:00Z",
+  "erstellt": "2026-12-03T18:48:00Z",
   "positionen": {
-    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 10, "grund": "Zweijahrestief um 52-56k nach NSA-Quantenwarnung, klar unter der 100-Tage-Linie, ETF-Abflüsse; klein wegen Rückprallrisiko nach Kapitulation." },
-    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "ETH bricht unter 1600 und schwächer als BTC; gleicher Auslöser, kleiner Anteil wegen höherer Volatilität." }
+    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 10, "grund": "Halten: BTC bleibt nach dem Quanten-Ausverkauf um 51-52k ohne erkennbare Erholung, weit unter der 100-Tage-Linie; keine neue Nachricht für einen Richtungswechsel." },
+    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "Halten: ETH um 1500 und schwächer als BTC, keine neue Nachricht seit dem Mittagslauf." }
   },
-  "zusammenfassung": "Konkreter Negativauslöser (NSA/Cloudflare-Warnung zu quantensicherer Verschlüsselung) trifft auf bestehenden Abwärtstrend und Rekord-ETF-Abflüsse im November. Kleine Shorts mit weiten Stopps, da Angst-Index extrem und rund 2 Mrd. USD Liquidationen eine Gegenbewegung wahrscheinlich machen."
+  "zusammenfassung": "Keine neue Lage seit 14 Uhr: BTC und ETH notieren nahe den Tagestiefs, ETF-Abflüsse und extreme Angst halten an. Shorts unverändert halten, Rückprallrisiko bleibt hoch, deshalb kleine Anteile und weite Stopps."
 }
