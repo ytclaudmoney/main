@@ -46,6 +46,8 @@ services:
   # Standard: Nur Long auf Spot. Fuer Long+Short in .env setzen:
   #   LIVE_STRATEGY=DailySMA100LS
   #   LIVE_MARKET_CONFIG=config.futures.btceth.json
+  # Auslauf (keine neuen Futures-Positionen, offene laufen aus):
+  #   LIVE_MARKET_CONFIG=config.futures.auslauf.json
   freqtrade-live:
     image: freqtradeorg/freqtrade:stable
     container_name: tradingbot-live
