@@ -86,10 +86,28 @@
     $("demoBadge").classList.toggle("hidden", !demo);
   }
 
-  function renderKpis(bal, prof, daily, count) {
+  /* Kontostand wie bei Binance ("Margin-Saldo"): freies Guthaben + gebundene Margin + offener Gewinn.
+     Freqtrades eigenes "total_bot" zaehlt bei Futures nur den Bot-Anteil des freien Guthabens
+     und bewertet Short-Positionen falsch, deshalb wird es fuer Futures nicht verwendet. */
+  let nowEquity = null;
+  function equityNow(bal, open) {
+    if (cfg.trading_mode !== "futures") return { total: bal.total_bot ?? bal.total };
     const sc = bal.stake || cfg.stake_currency || "USDT";
-    setV("kBal", `${nf(bal.total_bot ?? bal.total)} ${sc}`);
-    $("kBalF").textContent = bal.value != null ? `≈ ${nf(bal.value)} ${bal.symbol || ""}` : "";
+    const u = (bal.currencies || []).find((c) => c.currency === sc && !c.is_position);
+    const free = u ? Number(u.free) || 0 : 0;
+    const tied = open.reduce((a, t) => a + (t.stake_amount || 0), 0);
+    const upl = open.reduce((a, t) => a + (t.profit_abs || 0), 0);
+    return { total: free + tied + upl, free, tied };
+  }
+
+  function renderKpis(bal, prof, daily, count, open) {
+    const sc = bal.stake || cfg.stake_currency || "USDT";
+    const eq = equityNow(bal, open || []);
+    nowEquity = eq.total;
+    setV("kBal", `${nf(eq.total)} ${sc}`);
+    const fxRate = bal.value != null && bal.total ? bal.value / bal.total : null;
+    const fiat = fxRate ? `≈ ${nf(eq.total * fxRate)} ${bal.symbol || ""}` : "";
+    $("kBalF").textContent = eq.tied != null ? `${fiat}${fiat ? " · " : ""}gebunden ${nf(eq.tied)} · frei ${nf(eq.free)}` : fiat;
     setV("kPl", `${sign(prof.profit_all_coin)} ${sc}`, cls(prof.profit_all_coin));
     $("kPlP").textContent = pct(prof.profit_all_ratio ?? 0) + " seit Start";
     const today = daily?.data?.[0] || {};
@@ -158,6 +176,8 @@
     const rows = (daily?.data || []).slice().reverse();
     lastEquity = rows.map((d) => ({ x: d.date, y: d.starting_balance + d.abs_profit }));
     if (rows.length) lastEquity.unshift({ x: "", y: rows[0].starting_balance });
+    // Heutiger Punkt inkl. offener Positionen (sonst bleibt die Kurve bis zum Schliessen flach)
+    if (lastEquity.length && nowEquity != null) lastEquity.push({ x: "", y: nowEquity, now: true });
     $("eqRange").textContent = `${rows.length} Tage`;
     paintEquity();
   }
@@ -177,7 +197,7 @@
     for (let i = 0; i <= 4; i++) {
       const v = lo + ((hi - lo) * i) / 4, y = Y(v);
       g.strokeStyle = "rgba(0,229,255,.08)"; g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
-      g.fillStyle = "#6f8aa6"; g.fillText(nf(v, 0), pad.l - 8, y + 3);
+      g.fillStyle = "#6f8aa6"; g.fillText(nf(v, hi - lo < 20 ? 2 : hi - lo < 200 ? 1 : 0), pad.l - 8, y + 3);
     }
     g.textAlign = "center";
     const step = Math.ceil(pts.length / 6);
@@ -254,7 +274,7 @@
         get("/status"), get("/trades?limit=200"), get("/performance"), get("/logs?limit=80"),
       ]);
       if (base !== API) return;
-      renderHeader(c); radar(); renderKpis(bal, prof, daily, count); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
+      renderHeader(c); radar(); renderKpis(bal, prof, daily, count, open); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
       $("sync").textContent = "SYNC " + new Date().toLocaleTimeString("de-CH");
       $("sync").style.color = "";
     } catch (e) {
