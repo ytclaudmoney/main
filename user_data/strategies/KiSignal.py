@@ -51,7 +51,10 @@ def valid_signal(d: dict) -> bool:
     try:
         if d.get("version") != 1:
             return False
-        datetime.fromisoformat(d["erstellt"].replace("Z", "+00:00"))
+        ts = datetime.fromisoformat(d["erstellt"].replace("Z", "+00:00"))
+        # Zeitzone Pflicht, nicht in der Zukunft (5 Min. Toleranz)
+        if ts.tzinfo is None or ts > datetime.now(timezone.utc) + timedelta(minutes=5):
+            return False
         pos = d["positionen"]
         if not set(pos) <= {"BTC", "ETH"}:
             return False
@@ -121,6 +124,8 @@ class KiSignal(IStrategy):
         try:
             with open(SIGNAL_FILE, encoding="utf-8") as f:
                 data = json.load(f)
+            if not valid_signal(data):
+                raise ValueError("ungueltig")
             data["_erstellt"] = datetime.fromisoformat(data["erstellt"].replace("Z", "+00:00"))
         except Exception as e:  # kaputte Datei -> nichts tun
             logger.warning("KI-Signal unlesbar: %s", e)
