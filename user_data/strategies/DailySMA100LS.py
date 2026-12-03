@@ -5,6 +5,8 @@ Gespiegelte Version von DailySMA100:
 - Long, solange der Tagesschluss ueber dem 100-Tage-Durchschnitt liegt.
 - Short, solange der Tagesschluss darunter liegt.
 - Notfall-Stop -20 %. Hebel aus "bot_leverage" (Standard 1x).
+- "bot_long_only": true in der Konfiguration -> keine NEUEN Shorts mehr.
+  Offene Shorts behalten ihre Ausstiegsregel (Schluss ueber der Linie) und ihren Stopp.
 Ein Parameter (100), NICHT optimiert.
 """
 import talib.abstract as ta
@@ -50,7 +52,8 @@ class DailySMA100LS(IStrategy):
     def populate_entry_trend(self, dataframe: DataFrame, metadata: dict) -> DataFrame:
         ok = (dataframe["tradeable"] == 1) & (dataframe["volume"] > 0)
         dataframe.loc[ok & (dataframe["close"] > dataframe["sma"]), "enter_long"] = 1
-        dataframe.loc[ok & (dataframe["close"] < dataframe["sma"]), "enter_short"] = 1
+        if not self.config.get("bot_long_only", False):
+            dataframe.loc[ok & (dataframe["close"] < dataframe["sma"]), "enter_short"] = 1
         return dataframe
 
     def populate_exit_trend(self, dataframe: DataFrame, metadata: dict) -> DataFrame:
