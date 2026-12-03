@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-03T00:00:00Z",
+  "erstellt": "2026-12-03T13:05:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "Startzustand" },
-    "ETH": { "richtung": "flat", "grund": "Startzustand" }
+    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 10, "grund": "Zweijahrestief um 52-56k nach NSA-Quantenwarnung, klar unter der 100-Tage-Linie, ETF-Abflüsse; klein wegen Rückprallrisiko nach Kapitulation." },
+    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "ETH bricht unter 1600 und schwächer als BTC; gleicher Auslöser, kleiner Anteil wegen höherer Volatilität." }
   },
-  "zusammenfassung": "Startzustand: noch keine KI-Entscheidung."
+  "zusammenfassung": "Konkreter Negativauslöser (NSA/Cloudflare-Warnung zu quantensicherer Verschlüsselung) trifft auf bestehenden Abwärtstrend und Rekord-ETF-Abflüsse im November. Kleine Shorts mit weiten Stopps, da Angst-Index extrem und rund 2 Mrd. USD Liquidationen eine Gegenbewegung wahrscheinlich machen."
 }
