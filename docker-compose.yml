@@ -41,6 +41,26 @@ services:
       --config /freqtrade/user_data/config.futures.btceth.json
       --strategy DailySMA100LS
 
+  # Papier-Experiment: Claude liest Nachrichten/Kurse und entscheidet (zweimal taeglich).
+  # Fuehrt nur user_data/ki/signal.json aus (geholt von scripts/ki-sync.sh). Nur Dry-Run, 1x.
+  freqtrade-ki:
+    image: freqtradeorg/freqtrade:stable
+    container_name: tradingbot-ki
+    restart: unless-stopped
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8083:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade-ki.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.ki.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/user_data/config.ki.json
+      --strategy KiSignal
+
   # ECHTGELD-Bot. Startet NUR mit:  docker compose --profile live up -d
   # Braucht .env.live mit den Binance-API-Schluesseln (ohne Auszahlungsrecht).
   # Standard: Nur Long auf Spot. Fuer Long+Short in .env setzen:
@@ -87,5 +107,6 @@ services:
     volumes:
       - "./dashboard:/usr/share/nginx/html:ro"
       - "./dashboard/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+      - "./user_data/ki:/ki-data:ro"
     ports:
       - "127.0.0.1:8090:80"

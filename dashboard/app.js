@@ -1,7 +1,7 @@
 /* Trading Core Dashboard – spricht mit der Freqtrade-REST-API (ueber /api/v1). */
 (() => {
   "use strict";
-  const BOTS = { main: "/api/v1", ls: "/ls/api/v1", live: "/live/api/v1" };
+  const BOTS = { main: "/api/v1", ls: "/ls/api/v1", live: "/live/api/v1", ki: "/ki/api/v1" };
   let bot = (() => { try { return localStorage.getItem("bot") || "main"; } catch { return "main"; } })();
   if (!BOTS[bot]) bot = "main";
   let API = BOTS[bot];
@@ -228,6 +228,7 @@
     if (!force && Date.now() - radarAt < 60000) return;
     radarAt = Date.now();
     const base = API; // Antworten eines zwischenzeitlich abgewaehlten Bots verwerfen
+    if (bot === "ki") return kiPanel(base);
     try {
       const wl = (await call("/whitelist", {}, true, base)).whitelist || [];
       const openPairs = new Set((await call("/status", {}, true, base)).map((t) => t.pair));
@@ -245,6 +246,26 @@
       }));
       if (base !== API) return;
       renderRadar(rows);
+    } catch (e) { console.warn(e); }
+  }
+  /* KI-Bot: statt Radar die aktuelle Entscheidung mit Begruendung */
+  async function kiPanel(base) {
+    try {
+      const r = await fetch("/ki/signal.json", { cache: "no-store" });
+      if (base !== API) return;
+      if (!r.ok) { $("radarList").innerHTML = `<div class="empty">NOCH KEINE KI-ENTSCHEIDUNG</div>`; return; }
+      const s = await r.json();
+      const age = (Date.now() - new Date(s.erstellt)) / 36e5;
+      $("radarInfo").textContent = `KI-Entscheidung · ${new Date(s.erstellt).toLocaleString("de-CH")}${age > 30 ? " · VERALTET" : ""}`;
+      const map = { long: ["buy", "LONG"], short: ["sell", "SHORT"], flat: ["wait", "FLAT"] };
+      const cards = Object.entries(s.positionen || {}).map(([c, p]) => {
+        const st = map[p.richtung] || ["wait", String(p.richtung).toUpperCase()];
+        const det = p.richtung === "flat" ? "kein Trade" : `${nf((p.anteil || 0) * 100, 0)} % vom Konto · Stopp −${nf(p.stopp_prozent, 0)} %`;
+        return `<div class="rc"><div class="row"><span class="pair">${esc(c)}</span><span class="st ${st[0]}">${st[1]}</span></div>
+          <div class="dim" style="font-size:11px;margin-top:6px">${esc(det)}</div>
+          ${p.grund ? `<div style="font-size:11px;margin-top:6px">${esc(p.grund)}</div>` : ""}</div>`;
+      }).join("");
+      $("radarList").innerHTML = cards + `<div class="rc" style="grid-column:1/-1"><div style="font-size:12px;line-height:1.5">${esc(s.zusammenfassung || "")}</div></div>`;
     } catch (e) { console.warn(e); }
   }
   function renderRadar(rows) {
