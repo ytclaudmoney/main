@@ -2,8 +2,9 @@
 KiSignal - Papier-Experiment: Claude liest Nachrichten + Kurse und entscheidet.
 
 Die Strategie rechnet selbst NICHTS aus. Sie fuehrt nur aus, was in
-user_data/ki/signal.json steht (vom Server alle 5 Minuten aus dem
-GitHub-Zweig "ki-signale" geholt, siehe scripts/ki-sync.sh).
+user_data/ki/signal.json steht. Die Datei holt der Bot selbst alle 5 Minuten
+aus dem oeffentlichen GitHub-Zweig "ki-signale" (nur lesen, kein Schluessel)
+und uebernimmt sie nur, wenn sie gueltig ist.
 
 Format von signal.json (Version 1):
 {
@@ -31,6 +32,7 @@ Regeln:
 import json
 import logging
 import os
+import time
 from datetime import datetime, timedelta, timezone
 
 from pandas import DataFrame
@@ -41,6 +43,27 @@ from freqtrade.strategy import IStrategy, stoploss_from_open
 logger = logging.getLogger(__name__)
 
 SIGNAL_FILE = "/freqtrade/user_data/ki/signal.json"
+SIGNAL_URL = "https://raw.githubusercontent.com/ytclaudmoney/main/ki-signale/ki/signal.json"
+FETCH_EVERY = 300  # Sekunden
+
+
+def valid_signal(d: dict) -> bool:
+    try:
+        if d.get("version") != 1:
+            return False
+        datetime.fromisoformat(d["erstellt"].replace("Z", "+00:00"))
+        pos = d["positionen"]
+        if not set(pos) <= {"BTC", "ETH"}:
+            return False
+        for p in pos.values():
+            if p["richtung"] not in ("long", "short", "flat"):
+                return False
+            if p["richtung"] != "flat":
+                if not (0.05 <= float(p["anteil"]) <= 0.5 and 2 <= float(p["stopp_prozent"]) <= 25):
+                    return False
+        return True
+    except Exception:
+        return False
 MAX_AGE = timedelta(hours=30)
 
 
@@ -56,6 +79,36 @@ class KiSignal(IStrategy):
     startup_candle_count = 1
 
     _cache = (None, None)  # (mtime, daten)
+    _last_fetch = 0.0
+
+    def bot_loop_start(self, current_time, **kwargs) -> None:
+        if time.time() - self._last_fetch < FETCH_EVERY:
+            return
+        self._last_fetch = time.time()
+        try:
+            import requests
+            r = requests.get(SIGNAL_URL, params={"t": int(time.time())}, timeout=20,
+                             headers={"Cache-Control": "no-cache"})
+            r.raise_for_status()
+            d = r.json()
+            if not valid_signal(d):
+                logger.warning("KI-Signal ungueltig, ignoriert")
+                return
+            text = json.dumps(d, ensure_ascii=False, indent=2)
+            try:
+                with open(SIGNAL_FILE, encoding="utf-8") as f:
+                    if f.read() == text:
+                        return
+            except OSError:
+                pass
+            os.makedirs(os.path.dirname(SIGNAL_FILE), exist_ok=True)
+            tmp = SIGNAL_FILE + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(text)
+            os.replace(tmp, SIGNAL_FILE)
+            logger.info("Neues KI-Signal uebernommen: %s", d["erstellt"])
+        except Exception as e:
+            logger.warning("KI-Signal holen fehlgeschlagen: %s", e)
 
     # ---------- Signal lesen ----------
     def _signal(self):
