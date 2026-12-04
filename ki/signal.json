@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-03T18:48:00Z",
+  "erstellt": "2026-12-04T06:49:00Z",
   "positionen": {
-    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 10, "grund": "Halten: BTC bleibt nach dem Quanten-Ausverkauf um 51-52k ohne erkennbare Erholung, weit unter der 100-Tage-Linie; keine neue Nachricht für einen Richtungswechsel." },
-    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "Halten: ETH um 1500 und schwächer als BTC, keine neue Nachricht seit dem Mittagslauf." }
+    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 10, "grund": "Halten: BTC erholt sich nur leicht auf rund 52.000 USD nach Tief bei 50.900, bleibt weit unter der 100-Tage-Linie; die Zusage der Core-Entwickler (Entwürfe bis Ende Januar) ist noch kein Kursbruch nach oben." },
+    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "Halten: keine neue ETH-Nachricht, ETH bleibt schwächer als BTC." }
   },
-  "zusammenfassung": "Keine neue Lage seit 14 Uhr: BTC und ETH notieren nahe den Tagestiefs, ETF-Abflüsse und extreme Angst halten an. Shorts unverändert halten, Rückprallrisiko bleibt hoch, deshalb kleine Anteile und weite Stopps."
+  "zusammenfassung": "Über Nacht neues Tief bei rund 50.900 USD, danach leichte Erholung auf etwa 52.000. Die Zusage der Bitcoin-Core-Entwickler, bis Ende Januar 2027 Post-Quanten-Vorschläge vorzulegen, dämpft die Panik etwas, ist aber noch keine Trendwende. Shorts klein halten, Stopps unverändert; bei klarem Ausbruch über ca. 58.000 wäre ein Wechsel zu prüfen."
 }
