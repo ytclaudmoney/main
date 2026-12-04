@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-04T06:49:00Z",
+  "erstellt": "2026-12-04T18:52:00Z",
   "positionen": {
-    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 10, "grund": "Halten: BTC erholt sich nur leicht auf rund 52.000 USD nach Tief bei 50.900, bleibt weit unter der 100-Tage-Linie; die Zusage der Core-Entwickler (Entwürfe bis Ende Januar) ist noch kein Kursbruch nach oben." },
-    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "Halten: keine neue ETH-Nachricht, ETH bleibt schwächer als BTC." }
+    "BTC": { "richtung": "short", "anteil": 0.2, "stopp_prozent": 7, "grund": "Halten: BTC fiel unter 50.000 USD (erstmals seit 2024), Abwärtstrend intakt; Stopp von 10 auf 7 % enger gegen Short-Squeeze bei Rekord-Angst." },
+    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 12, "grund": "Halten: ETH um 1.550 USD, keine eigene neue Nachricht, folgt BTC." }
   },
-  "zusammenfassung": "Über Nacht neues Tief bei rund 50.900 USD, danach leichte Erholung auf etwa 52.000. Die Zusage der Bitcoin-Core-Entwickler, bis Ende Januar 2027 Post-Quanten-Vorschläge vorzulegen, dämpft die Panik etwas, ist aber noch keine Trendwende. Shorts klein halten, Stopps unverändert; bei klarem Ausbruch über ca. 58.000 wäre ein Wechsel zu prüfen."
+  "zusammenfassung": "BTC brach am Freitag unter 50.000 USD, getrieben von Quanten-Sorgen, ETF-Abflüssen (-716 Mio. USD am 3.12.) und einem breiten KI-/Tech-Ausverkauf (Nasdaq -2 %, Nvidia -8 %). Kein Kursbruch nach oben, daher Shorts halten. Fear & Greed steht bei 6, also extreme Angst und Squeeze-Gefahr: BTC-Stopp enger auf 7 %."
 }
