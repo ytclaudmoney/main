@@ -16,14 +16,14 @@
     "use_order_book": true,
     "order_book_top": 1
   },
-  "_hinweis_stopp": "Stopp liegt direkt bei Binance (Futures: STOP_MARKET), greift auch wenn der Bot offline ist. Fuer Spot-Live muesste 'stoploss' auf 'limit' stehen.",
+  "_hinweis_stopp": "Stopp liegt direkt bei Binance und greift auch, wenn der Bot offline ist. Seit Dezember 2026 Spot: 'stoploss' = 'limit' (Binance Spot kennt keinen Stop-Market). Fuer Futures waere 'market' moeglich.",
   "order_types": {
     "entry": "limit",
     "exit": "limit",
     "emergency_exit": "market",
     "force_entry": "market",
     "force_exit": "market",
-    "stoploss": "market",
+    "stoploss": "limit",
     "stoploss_on_exchange": true,
     "stoploss_on_exchange_interval": 60
   }
