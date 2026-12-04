@@ -1,8 +1,8 @@
 {
-  "_hinweis": "ECHTGELD. Wird nur vom Dienst freqtrade-live geladen. Der Bot nutzt hoechstens available_capital USDT, egal wie viel auf dem Konto liegt.",
+  "_hinweis": "ECHTGELD. Wird nur vom Dienst freqtrade-live geladen. Seit 5.12.2026 nutzt der Bot das GESAMTE USDT-Guthaben im Spot-Wallet (inkl. Gewinne und spaetere Einzahlungen), verteilt auf max. 2 Trades (BTC/ETH). 1 % bleibt als Reserve fuer Gebuehren.",
   "bot_name": "TradingBot-LIVE",
   "dry_run": false,
-  "available_capital": 200,
+  "tradable_balance_ratio": 0.99,
   "bot_max_drawdown": 0.3,
   "_hinweis_long_only": "Seit 3.12.2026 nur Long (Backtest besser). Offene Shorts laufen normal aus. Fuer Long+Short wieder auf false setzen.",
   "bot_long_only": true,
