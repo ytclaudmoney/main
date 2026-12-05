@@ -2,8 +2,19 @@
 
 Autonomer Krypto-Trading-Bot auf Basis von [Freqtrade](https://www.freqtrade.io/) (Open Source, Python).
 
-**Status:** Schritt 1 (Fundament). Läuft ausschließlich im **Dry-Run** mit 1000 USDT Spielgeld.
-Die Startstrategie `TrendFollowV1` ist **nicht validiert**, sie wird in Schritt 2 getestet und ersetzt.
+**Status:** Papier-Trading (Dry-Run, 1000 USDT Spielgeld) mit `DailySMA100` auf BTC/ETH.
+
+## Backtest-Ergebnisse (Gebühr 0,15 %, 1000 USDT Start)
+
+| Strategie | 2023–2024 | 2025–heute | Max. Rückgang |
+|---|---|---|---|
+| Markt (Ø der Paare) | +325 % / +570 %* | −44 % / −51 %* | |
+| **DailySMA100 (BTC/ETH)** | **+125 %** | **+16 %** | **22 %** |
+| DailyDonchian20 (BTC/ETH) | +72 % | −28 % | 38 % |
+| TrendFollowV1 / V2, RegimeTrend4h, DonchianBreakout (6 Paare) | −12 bis −46 % | −23 bis −49 % | 41–51 % |
+| ScalpMeanRev5m, 0,15 % / 0 % Gebühr | −87 % / +77 % | −77 % / −9 % | 87 % / 15 % |
+
+\* BTC/ETH bzw. 6 Paare. Vergangene Ergebnisse sind keine Garantie.
 
 ## Fahrplan
 
@@ -51,3 +62,17 @@ Hebel vervielfacht Gewinne **und** Verluste; bei 3x führt eine Gegenbewegung vo
 - `.env` (Passwörter, später API-Schlüssel) wird nie ins Repo hochgeladen.
 - Das Web-Interface ist nur auf dem eigenen PC erreichbar (127.0.0.1).
 - Live-Betrieb später nur mit API-Schlüssel **ohne Auszahlungsrecht** und IP-Beschränkung.
+
+## Echtgeld-Betrieb (BTC/ETH, ohne Hebel)
+
+Standard ist **Nur Long auf Spot** (`DailySMA100`). Für Long+Short auf Futures in `.env` ergänzen:
+`LIVE_STRATEGY=DailySMA100LS` und `LIVE_MARKET_CONFIG=config.futures.btceth.json`.
+
+Der Live-Bot (`freqtrade-live`) startet nur ausdrücklich und nutzt höchstens `available_capital` (200 USDT) aus `user_data/config.live.json`.
+Ab 30 % Rückgang (`bot_max_drawdown`) eröffnet er keine neuen Trades mehr.
+
+1. In Binance einen API-Schlüssel erstellen: Rechte **nur "Lesen" und "Spot-Handel"** (bzw. "Futures" bei Long+Short), **keine Auszahlungen**.
+2. `copy .env.live.example .env.live`, dann `notepad .env.live` und Schlüssel + Secret eintragen. Nie in einen Chat kopieren.
+3. Mindestens 200 USDT ins **Spot-Wallet** (bzw. **USDⓈ-M-Futures-Wallet** bei Long+Short) übertragen.
+4. Start: `docker compose --profile live up -d` · Stopp: `docker compose --profile live stop freqtrade-live`
+5. Im Dashboard oben auf **LIVE · ECHTGELD** umschalten.

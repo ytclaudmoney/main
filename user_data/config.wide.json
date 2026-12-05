@@ -1,0 +1,11 @@
+{
+  "_hinweis": "Test-Universum: grosse Coins, Alts und Meme-Coins. Nur fuer Backtests, bis validiert.",
+  "max_open_trades": 6,
+  "exchange": {
+    "pair_whitelist": [
+      "BTC/USDT", "ETH/USDT", "SOL/USDT", "BNB/USDT", "XRP/USDT", "ADA/USDT",
+      "AVAX/USDT", "LINK/USDT",
+      "DOGE/USDT", "SHIB/USDT", "PEPE/USDT", "WIF/USDT", "BONK/USDT", "FLOKI/USDT"
+    ]
+  }
+}

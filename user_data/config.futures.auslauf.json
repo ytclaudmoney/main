@@ -1,0 +1,9 @@
+{
+  "_hinweis": "AUSLAUF-Modus fuer den Futures-Live-Bot (seit 3.12.2026): Offene Positionen laufen normal aus (Ausstieg bei Kreuzung der 100-Tage-Linie, Stopp bei Binance). Es werden KEINE neuen Positionen eroeffnet. Danach Wechsel auf Spot Nur-Long.",
+  "trading_mode": "futures",
+  "margin_mode": "isolated",
+  "bot_leverage": 1,
+  "max_open_trades": 2,
+  "bot_trade_pairs": [],
+  "exchange": { "pair_whitelist": ["BTC/USDT:USDT", "ETH/USDT:USDT"] }
+}

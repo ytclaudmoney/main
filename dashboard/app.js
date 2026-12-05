@@ -1,7 +1,10 @@
 /* Trading Core Dashboard – spricht mit der Freqtrade-REST-API (ueber /api/v1). */
 (() => {
   "use strict";
-  const API = "/api/v1";
+  const BOTS = { main: "/api/v1", ls: "/ls/api/v1", live: "/live/api/v1" };
+  let bot = (() => { try { return localStorage.getItem("bot") || "main"; } catch { return "main"; } })();
+  if (!BOTS[bot]) bot = "main";
+  let API = BOTS[bot];
   const POLL_MS = 5000;
   const $ = (id) => document.getElementById(id);
 
@@ -37,13 +40,14 @@
     return true;
   }
 
-  async function call(path, opts = {}, retry = true) {
+  // base: API-Basis des Bots; Aktionen uebergeben sie fest, damit ein Bot-Wechsel waehrenddessen nichts umleitet
+  async function call(path, opts = {}, retry = true, base = API) {
     if (demo) return Demo.call(path, opts);
-    const r = await fetch(API + path, {
+    const r = await fetch(base + path, {
       ...opts,
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + store.get("at"), ...(opts.headers || {}) },
     });
-    if (r.status === 401 && retry && (await refresh())) return call(path, opts, false);
+    if (r.status === 401 && retry && (await refresh())) return call(path, opts, false, base);
     if (r.status === 401) { logout(); throw new Error("Sitzung abgelaufen"); }
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     return r.json();
@@ -82,10 +86,28 @@
     $("demoBadge").classList.toggle("hidden", !demo);
   }
 
-  function renderKpis(bal, prof, daily, count) {
+  /* Kontostand wie bei Binance ("Margin-Saldo"): freies Guthaben + gebundene Margin + offener Gewinn.
+     Freqtrades eigenes "total_bot" zaehlt bei Futures nur den Bot-Anteil des freien Guthabens
+     und bewertet Short-Positionen falsch, deshalb wird es fuer Futures nicht verwendet. */
+  let nowEquity = null;
+  function equityNow(bal, open) {
+    if (cfg.trading_mode !== "futures") return { total: bal.total_bot ?? bal.total };
     const sc = bal.stake || cfg.stake_currency || "USDT";
-    setV("kBal", `${nf(bal.total_bot ?? bal.total)} ${sc}`);
-    $("kBalF").textContent = bal.value != null ? `≈ ${nf(bal.value)} ${bal.symbol || ""}` : "";
+    const u = (bal.currencies || []).find((c) => c.currency === sc && !c.is_position);
+    const free = u ? Number(u.free) || 0 : 0;
+    const tied = open.reduce((a, t) => a + (t.stake_amount || 0), 0);
+    const upl = open.reduce((a, t) => a + (t.profit_abs || 0), 0);
+    return { total: free + tied + upl, free, tied };
+  }
+
+  function renderKpis(bal, prof, daily, count, open) {
+    const sc = bal.stake || cfg.stake_currency || "USDT";
+    const eq = equityNow(bal, open || []);
+    nowEquity = eq.total;
+    setV("kBal", `${nf(eq.total)} ${sc}`);
+    const fxRate = bal.value != null && bal.total ? bal.value / bal.total : null;
+    const fiat = fxRate ? `≈ ${nf(eq.total * fxRate)} ${bal.symbol || ""}` : "";
+    $("kBalF").textContent = eq.tied != null ? `${fiat}${fiat ? " · " : ""}gebunden ${nf(eq.tied)} · frei ${nf(eq.free)}` : fiat;
     setV("kPl", `${sign(prof.profit_all_coin)} ${sc}`, cls(prof.profit_all_coin));
     $("kPlP").textContent = pct(prof.profit_all_ratio ?? 0) + " seit Start";
     const today = daily?.data?.[0] || {};
@@ -154,6 +176,8 @@
     const rows = (daily?.data || []).slice().reverse();
     lastEquity = rows.map((d) => ({ x: d.date, y: d.starting_balance + d.abs_profit }));
     if (rows.length) lastEquity.unshift({ x: "", y: rows[0].starting_balance });
+    // Heutiger Punkt inkl. offener Positionen (sonst bleibt die Kurve bis zum Schliessen flach)
+    if (lastEquity.length && nowEquity != null) lastEquity.push({ x: "", y: nowEquity, now: true });
     $("eqRange").textContent = `${rows.length} Tage`;
     paintEquity();
   }
@@ -173,7 +197,7 @@
     for (let i = 0; i <= 4; i++) {
       const v = lo + ((hi - lo) * i) / 4, y = Y(v);
       g.strokeStyle = "rgba(0,229,255,.08)"; g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
-      g.fillStyle = "#6f8aa6"; g.fillText(nf(v, 0), pad.l - 8, y + 3);
+      g.fillStyle = "#6f8aa6"; g.fillText(nf(v, hi - lo < 20 ? 2 : hi - lo < 200 ? 1 : 0), pad.l - 8, y + 3);
     }
     g.textAlign = "center";
     const step = Math.ceil(pts.length / 6);
@@ -198,17 +222,63 @@
     g.fillStyle = `rgb(${c2})`; g.beginPath(); g.arc(ex, ey, 3.5, 0, 7); g.fill();
   }
 
+  /* Markt-Radar: Abstand Kurs zur Trendlinie der Strategie (Spalte "sma") */
+  let radarAt = 0;
+  async function radar(force) {
+    if (!force && Date.now() - radarAt < 60000) return;
+    radarAt = Date.now();
+    const base = API; // Antworten eines zwischenzeitlich abgewaehlten Bots verwerfen
+    try {
+      const wl = (await call("/whitelist", {}, true, base)).whitelist || [];
+      const openPairs = new Set((await call("/status", {}, true, base)).map((t) => t.pair));
+      const tf = cfg.timeframe || "1d";
+      const rows = await Promise.all(wl.map(async (pair) => {
+        try {
+          const pc = await call(`/pair_candles?pair=${encodeURIComponent(pair)}&timeframe=${tf}&limit=3`, {}, true, base);
+          const c = pc.columns || [], d = pc.data || [];
+          const iC = c.indexOf("close"), iS = c.indexOf("sma"), iT = c.indexOf("tradeable");
+          if (!d.length || iC < 0) return { pair };
+          // letzte ABGESCHLOSSENE Kerze ist die vorletzte Zeile
+          const last = d[Math.max(0, d.length - 2)], live = d[d.length - 1];
+          return { pair, close: live[iC], sma: iS >= 0 ? last[iS] : null, closedAbove: iS >= 0 ? last[iC] > last[iS] : null, open: openPairs.has(pair), watch: iT >= 0 && !live[iT] };
+        } catch { return { pair }; }
+      }));
+      if (base !== API) return;
+      renderRadar(rows);
+    } catch (e) { console.warn(e); }
+  }
+  function renderRadar(rows) {
+    if (!rows.length) { $("radarList").innerHTML = `<div class="empty">KEINE PAARE</div>`; return; }
+    const above = rows.filter((r) => r.closedAbove).length;
+    $("radarInfo").textContent = `${above} von ${rows.length} über der Trendlinie · ${cfg.timeframe || ""}`;
+    rows = rows.slice().sort((a, b) => (a.watch === b.watch ? 0 : a.watch ? 1 : -1));
+    $("radarList").innerHTML = rows.map((r) => {
+      if (r.sma == null) return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st wait">KEINE DATEN</span></div></div>`;
+      const dist = r.close / r.sma - 1;
+      const st = r.open ? ["hold", "IM TRADE"] : (cfg.short_allowed && !r.closedAbove && !r.watch) ? ["sell", "SHORT-SIGNAL"] : r.watch ? ["wait", r.closedAbove ? "TREND ↑ · NUR BEOBACHTEN" : "NUR BEOBACHTEN"] : r.closedAbove ? ["buy", "KAUFSIGNAL"] : ["wait", "WARTEN"];
+      const w = Math.min(50, Math.abs(dist) * 150), col = dist >= 0 ? "var(--up)" : "var(--down)";
+      return `<div class="rc"><div class="row"><span class="pair">${esc(r.pair)}</span><span class="st ${st[0]}">${st[1]}</span></div>
+        <div class="px row"><span>${nf(r.close, r.close < 1 ? 6 : 2)}</span><span class="${cls(dist)}">${pct(dist, 1)}</span></div>
+        <div class="ptrack"><span class="mid"></span><i style="left:${dist >= 0 ? 50 : 50 - w}%;width:${w}%;background:${col};box-shadow:0 0 8px ${col}"></i></div>
+        <div class="dim" style="font-size:10px;margin-top:6px">Trendlinie ${nf(r.sma, r.sma < 1 ? 6 : 2)}</div></div>`;
+    }).join("");
+  }
+
   /* ---------------- Poll ---------------- */
   async function tick() {
+    const base = API; // Antworten eines zwischenzeitlich abgewaehlten Bots verwerfen
+    const get = (p) => call(p, {}, true, base);
     try {
       const [c, bal, prof, daily, count, open, tr, perf, lg] = await Promise.all([
-        call("/show_config"), call("/balance"), call("/profit"), call("/daily?timescale=30"), call("/count"),
-        call("/status"), call("/trades?limit=200"), call("/performance"), call("/logs?limit=80"),
+        get("/show_config"), get("/balance"), get("/profit"), get("/daily?timescale=30"), get("/count"),
+        get("/status"), get("/trades?limit=200"), get("/performance"), get("/logs?limit=80"),
       ]);
-      renderHeader(c); renderKpis(bal, prof, daily, count); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
+      if (base !== API) return;
+      renderHeader(c); radar(); renderKpis(bal, prof, daily, count, open); renderOpen(open); renderHist(tr); renderPerf(perf); renderLogs(lg); drawEquity(daily);
       $("sync").textContent = "SYNC " + new Date().toLocaleTimeString("de-CH");
       $("sync").style.color = "";
     } catch (e) {
+      if (base !== API) return;
       $("sync").textContent = "KEINE VERBINDUNG"; $("sync").style.color = "var(--down)";
       console.warn(e);
     }
@@ -234,18 +304,30 @@
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), 3500); }
 
   $("pauseBtn").onclick = async () => {
+    const target = API;
+    if (!cfg.state) { toast("Status wird noch geladen, bitte kurz warten"); return; }
     const running = cfg.state === "running";
     const ok = await confirmBox(running ? "Bot pausieren?" : "Bot starten?",
       running ? "Es werden keine neuen Trades eröffnet. Offene Positionen werden weiter verwaltet (Stop-Loss, Ausstiege)." : "Der Bot beginnt wieder, nach Einstiegssignalen zu suchen.");
     if (!ok) return;
-    try { await call(running ? "/pause" : "/start", { method: "POST" }); toast(running ? "Bot pausiert" : "Bot gestartet"); tick(); } catch (e) { toast("Fehler: " + e.message); }
+    try { await call(running ? "/pause" : "/start", { method: "POST" }, true, target); toast(running ? "Bot pausiert" : "Bot gestartet"); tick(); } catch (e) { toast("Fehler: " + e.message); }
   };
   $("killBtn").onclick = async () => {
+    const target = API;
     const ok = await confirmBox("NOT-AUS auslösen?", "Alle offenen Positionen werden sofort zum Marktpreis geschlossen und der Bot wird gestoppt. Das kann Verluste realisieren.");
     if (!ok) return;
-    try { await call("/forceexit", { method: "POST", body: JSON.stringify({ tradeid: "all" }) }); await call("/stop", { method: "POST" }); toast("Not-Aus ausgeführt"); tick(); } catch (e) { toast("Fehler: " + e.message); }
+    try { await call("/forceexit", { method: "POST", body: JSON.stringify({ tradeid: "all" }) }, true, target); await call("/stop", { method: "POST" }, true, target); toast("Not-Aus ausgeführt"); tick(); } catch (e) { toast("Fehler: " + e.message); }
   };
   $("logoutBtn").onclick = logout;
+  function markBot() { document.querySelectorAll("#botSwitch button").forEach((b) => b.classList.toggle("on", b.dataset.bot === bot)); }
+  document.querySelectorAll("#botSwitch button").forEach((b) => b.onclick = () => {
+    if (b.dataset.bot === bot) return;
+    bot = b.dataset.bot; API = BOTS[bot]; cfg = {}; markBot();
+    try { localStorage.setItem("bot", bot); } catch {}
+    $("radarList").innerHTML = ""; $("openList").innerHTML = ""; $("histBody").innerHTML = ""; lastEquity = []; radarAt = 0;
+    tick();
+  });
+  markBot();
   $("loginForm").onsubmit = async (e) => {
     e.preventDefault(); $("loginErr").textContent = "";
     try { await login($("lu").value, $("lp").value); demo = false; start(); } catch (err) { $("loginErr").textContent = err.message.includes("fetch") ? "Bot nicht erreichbar" : err.message; }
@@ -332,7 +414,7 @@
       const sumClosed = closed.reduce((a, t) => a + t.profit_abs, 0);
       const lo = liveOpen(), sumOpen = lo.reduce((a, t) => a + t.profit_abs, 0);
       switch (p) {
-        case "/show_config": return { dry_run: true, state, strategy: "TrendFollowV1", timeframe: "1h", trading_mode: "spot", exchange: "binance", stake_currency: "USDT", max_open_trades: 4 };
+        case "/show_config": return { dry_run: true, state, strategy: "DailySMA100", timeframe: "1d", trading_mode: "spot", exchange: "binance", stake_currency: "USDT", max_open_trades: 4 };
         case "/balance": { const t = 1000 + sumClosed + sumOpen; return { total: t, total_bot: t, value: t * 0.8, symbol: "CHF", stake: "USDT" }; }
         case "/profit": { const w = closed.filter((t) => t.profit_abs > 0).length; return { profit_all_coin: sumClosed + sumOpen, profit_all_ratio: (sumClosed + sumOpen) / 1000, winning_trades: w, losing_trades: closed.length - w, max_drawdown: 0.067, max_drawdown_abs: 71.4 }; }
         case "/daily": return daily();
@@ -341,6 +423,15 @@
         case "/trades": return { trades: closed, total_trades: closed.length };
         case "/performance": { const m = {}; closed.forEach((t) => { m[t.pair] ??= { pair: t.pair, profit_abs: 0, count: 0 }; m[t.pair].profit_abs += t.profit_abs; m[t.pair].count++; }); return Object.values(m).sort((a, b) => b.profit_abs - a.profit_abs); }
         case "/logs": return { logs: logs.slice() };
+        case "/whitelist": return { whitelist: ["BTC/USDT", "ETH/USDT", "SOL/USDT", "DOGE/USDT", "PEPE/USDT", "XRP/USDT"] };
+        case "/pair_candles": {
+          const pair = decodeURIComponent(path.split("pair=")[1].split("&")[0]);
+          const base = { "BTC/USDT": 96500, "ETH/USDT": 3550, "SOL/USDT": 212, "DOGE/USDT": 0.31, "PEPE/USDT": 0.0000182, "XRP/USDT": 2.31 }[pair] || 1;
+          const off = { "BTC/USDT": 0.08, "ETH/USDT": 0.03, "SOL/USDT": -0.04, "DOGE/USDT": 0.21, "PEPE/USDT": -0.17, "XRP/USDT": -0.01 }[pair] || 0;
+          const sma = base / (1 + off);
+          const t = ["BTC/USDT", "ETH/USDT"].includes(pair) ? 1 : 0;
+          return { columns: ["date", "close", "sma", "tradeable"], data: [[0, base * 0.99, sma, t], [1, base, sma, t]] };
+        }
         case "/pause": state = "paused"; addLog("Bot pausiert, keine neuen Einstiege", "WARNING"); return {};
         case "/start": state = "running"; addLog("Bot gestartet"); return {};
         case "/stop": state = "stopped"; addLog("Bot gestoppt", "WARNING"); return {};

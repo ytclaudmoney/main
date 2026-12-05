@@ -1,0 +1,30 @@
+{
+  "_hinweis": "ECHTGELD. Wird nur vom Dienst freqtrade-live geladen. Seit 5.12.2026 nutzt der Bot das GESAMTE USDT-Guthaben im Spot-Wallet (inkl. Gewinne und spaetere Einzahlungen), verteilt auf max. 2 Trades (BTC/ETH). 1 % bleibt als Reserve fuer Gebuehren.",
+  "bot_name": "TradingBot-LIVE",
+  "dry_run": false,
+  "tradable_balance_ratio": 0.99,
+  "bot_max_drawdown": 0.3,
+  "_hinweis_long_only": "Seit 3.12.2026 nur Long (Backtest besser). Offene Shorts laufen normal aus. Fuer Long+Short wieder auf false setzen.",
+  "bot_long_only": true,
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "_hinweis_stopp": "Stopp liegt direkt bei Binance und greift auch, wenn der Bot offline ist. Seit Dezember 2026 Spot: 'stoploss' = 'limit' (Binance Spot kennt keinen Stop-Market). Fuer Futures waere 'market' moeglich.",
+  "order_types": {
+    "entry": "limit",
+    "exit": "limit",
+    "emergency_exit": "market",
+    "force_entry": "market",
+    "force_exit": "market",
+    "stoploss": "limit",
+    "stoploss_on_exchange": true,
+    "stoploss_on_exchange_interval": 60
+  }
+}

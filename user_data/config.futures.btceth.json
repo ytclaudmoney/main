@@ -1,0 +1,8 @@
+{
+  "_hinweis": "Futures (Long+Short) nur BTC/ETH, isolierte Margin, Hebel ueber bot_leverage (Standard 1x).",
+  "trading_mode": "futures",
+  "margin_mode": "isolated",
+  "bot_leverage": 1,
+  "max_open_trades": 2,
+  "exchange": { "pair_whitelist": ["BTC/USDT:USDT", "ETH/USDT:USDT"] }
+}
