@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-05T18:52:00Z",
+  "erstellt": "2026-12-06T06:49:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "Nach dem Gewinnmitnahme-Ausstieg kein neuer Einstieg: BTC pendelt nach dem Tief bei ca. 41.700 USD zwischen 44.000 und 45.000 USD, ein neuer Short so tief nach der Kapitulation ist zu riskant, ein Long hat keinen Kursbruch nach oben als Grund." },
-    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 5, "grund": "Halten: ETH um 1.400 USD, rund 9 % unter dem Short-Einstieg um 1.550, Stopp bei ca. 1.627 USD unverändert; kein Kursbruch nach oben." }
+    "BTC": { "richtung": "flat", "grund": "Seitwärts um 43.000-44.400 USD nach dem Crash, kein Kursbruch nach oben für einen Long, und für einen neuen Short nach Kapitulation (RSI ca. 13, Fear & Greed 8) ist das Chance-Risiko-Verhältnis schlecht." },
+    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 5, "grund": "Halten: ETH um 1.388 USD, rund 10 % unter dem Short-Einstieg um 1.550, Stopp bei ca. 1.627 USD unverändert; kein Kursbruch nach oben." }
   },
-  "zusammenfassung": "Seit dem Morgen hat sich der Markt stabilisiert, aber nicht erholt: BTC um 44.000-45.000 USD, ETH um 1.400 USD, Fear & Greed bei 9. Neue Belastung ist die Erwartung einer straffen Fed am 9.12., dazu weiter ETF-Abflüsse. BTC bleibt flat, der kleine ETH-Short läuft mit engem Stopp weiter."
+  "zusammenfassung": "Ruhiges Wochenende ohne neue Auslöser: BTC knapp 44.000 USD, ETH knapp 1.390 USD, Fear & Greed 8. Die Fed-Erhöhung am 9.12. ist mit ca. 95 % eingepreist, am Freitag flossen weitere 536 Mio. USD aus BTC-ETFs ab. BTC bleibt flat, der kleine ETH-Short läuft mit engem Stopp weiter."
 }
