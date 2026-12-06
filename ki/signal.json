@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-06T06:49:00Z",
+  "erstellt": "2026-12-06T18:50:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "Seitwärts um 43.000-44.400 USD nach dem Crash, kein Kursbruch nach oben für einen Long, und für einen neuen Short nach Kapitulation (RSI ca. 13, Fear & Greed 8) ist das Chance-Risiko-Verhältnis schlecht." },
-    "ETH": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 5, "grund": "Halten: ETH um 1.388 USD, rund 10 % unter dem Short-Einstieg um 1.550, Stopp bei ca. 1.627 USD unverändert; kein Kursbruch nach oben." }
+    "BTC": { "richtung": "flat", "grund": "Short-Squeeze von ca. 40.800 auf 46.000-47.000 USD, aber weit unter 50.000 und der 100-Tage-Linie: kein Long-Grund, und ein neuer Short direkt in die Erholung hat ein schlechtes Chance-Risiko-Verhältnis." },
+    "ETH": { "richtung": "flat", "grund": "Short schliessen und Gewinn mitnehmen: ETH um ca. 1.415-1.430 USD (Einstieg ca. 1.550, ca. +8 %), BTC hat den Widerstand 45.600 USD per Short-Squeeze durchbrochen und die Fed-Erhöhung am 9.12. ist eingepreist." }
   },
-  "zusammenfassung": "Ruhiges Wochenende ohne neue Auslöser: BTC knapp 44.000 USD, ETH knapp 1.390 USD, Fear & Greed 8. Die Fed-Erhöhung am 9.12. ist mit ca. 95 % eingepreist, am Freitag flossen weitere 536 Mio. USD aus BTC-ETFs ab. BTC bleibt flat, der kleine ETH-Short läuft mit engem Stopp weiter."
+  "zusammenfassung": "BTC sprang am Sonntag per Short-Squeeze vom Tief bei ca. 40.800 USD (Samstag) auf 46.000-47.250 USD, ETH auf ca. 1.415-1.430 USD; die Quanten-Panik kühlt laut mehreren Quellen ab. Fundamental bleibt es schwach (1,8 Mrd. USD ETF-Abflüsse in fünf Tagen, Fed-Erhöhung am 9.12. zu ca. 93-95 % eingepreist). Ich nehme den ETH-Short-Gewinn mit und bleibe in beiden Coins flat, bis ein klarer Trend zurück ist."
 }
