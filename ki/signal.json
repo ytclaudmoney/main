@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-07T06:55:00Z",
+  "erstellt": "2026-12-07T18:50:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "Erholung auf ca. 47.500 USD (+8 % in 24 h) nach dem steilsten Wochenverlust seit 2022, aber weiter weit unter der 100-Tage-Linie (ca. 76.000) und vor der Fed-Entscheidung am 9.12.: weder Long- noch Short-Grund." },
-    "ETH": { "richtung": "flat", "grund": "ETH erholt sich mit auf ca. 1.480-1.500 USD; ein neuer Short direkt in die Erholung hat ein schlechtes Chance-Risiko-Verhältnis, ein Long hat keinen Trendbruch als Grund." }
+    "BTC": { "richtung": "flat", "grund": "Erholung auf ca. 47.000-48.600 USD, aber weiterhin weit unter der 100-Tage-Linie (ca. 76.000) und zwei Tage vor der Fed-Entscheidung: kein Long-Grund, ein Short in die Erholung bei negativem Funding ist zu riskant." },
+    "ETH": { "richtung": "flat", "grund": "ETH bei ca. 1.470-1.490 USD ohne eigene neue Nachricht; kein Trendbruch nach oben und kein frischer Short-Grund." }
   },
-  "zusammenfassung": "BTC erholte sich über Nacht auf ca. 47.500 USD und ETH auf ca. 1.480-1.500 USD, nachdem OpenAI und Anthropic die Verschlüsselungsrisiken als nicht unmittelbar einstuften. Der übergeordnete Abwärtstrend bleibt intakt (Wochenverlust ca. 23 %, Kurs weit unter der 100-Tage-Linie), und am 9.12. entscheidet die Fed. Ich bleibe in beiden Coins flat, bis nach der Fed-Entscheidung eine klare Richtung erkennbar ist."
+  "zusammenfassung": "BTC hat sich im Tagesverlauf bis ca. 48.600 USD erholt und lag am Mittag (US-Zeit) bei ca. 47.200 USD, nach neun Verlustwochen in Folge. Funding ist negativ und Fear & Greed steht bei 6, was eher gegen neue Shorts spricht, der Abwärtstrend unter der 100-Tage-Linie spricht gegen Longs. Ich bleibe in beiden Coins flat bis nach Fed (9.12.) und US-Inflationsdaten (10.12.)."
 }
