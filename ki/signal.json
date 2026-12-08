@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-08T06:50:00Z",
+  "erstellt": "2026-12-08T18:50:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "BTC stagniert bei ca. 47.500 USD, weit unter der 100-Tage-Linie (ca. 76.000) und unter dem Widerstand 48.200-48.750; einen Tag vor der Fed-Entscheidung gibt es weder einen Long-Grund noch einen sicheren Short-Einstieg." },
-    "ETH": { "richtung": "flat", "grund": "ETH bei ca. 1.500 USD ohne eigene neue Nachricht; kein Trendbruch nach oben und kein frischer Short-Grund." }
+    "BTC": { "richtung": "flat", "grund": "BTC pendelt bei ca. 47.400 USD unter dem Widerstand 48.400-48.750 und weit unter der 100-Tage-Linie (ca. 76.000); erste ETF-Zuflüsse seit Tagen reichen nicht für einen Long, für einen Short fehlt ein neuer Grund vor der Fed am 9.12." },
+    "ETH": { "richtung": "flat", "grund": "ETH schwach bei ca. 1.440 USD (-13 % in 7 Tagen), aber negatives Funding zeigt bereits viele Shorts; ohne neue Nachricht kein neuer Short direkt vor Fed und CPI." }
   },
-  "zusammenfassung": "Die Erholung vom Wochenende ist bei ca. 47.000-48.000 USD ins Stocken geraten. Positiv ist die Zusage des Bitcoin Security Consortium (u. a. BlackRock, Fidelity, Coinbase) zur Post-Quanten-Umstellung, negativ bleiben ETF-Abflüsse und die erwartete Fed-Erhöhung am 9.12. Ich bleibe in beiden Coins flat bis nach Fed (9.12.) und US-Inflationsdaten (10.12.)."
+  "zusammenfassung": "Markt konsolidiert vor der Fed-Entscheidung (9.12., 19:00 UTC, Erhöhung zu ca. 95 % eingepreist) und den US-Inflationsdaten (10.12.). Leicht positiv: 214 Mio. USD ETF-Zufluss am Montag und Fear & Greed von 6 auf 7; negativ: Optionen zeigen weiter viel Absicherung nach unten. Beide Coins bleiben flat bis nach den Terminen."
 }
