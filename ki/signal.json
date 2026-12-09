@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-08T18:50:00Z",
+  "erstellt": "2026-12-09T06:55:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "BTC pendelt bei ca. 47.400 USD unter dem Widerstand 48.400-48.750 und weit unter der 100-Tage-Linie (ca. 76.000); erste ETF-Zuflüsse seit Tagen reichen nicht für einen Long, für einen Short fehlt ein neuer Grund vor der Fed am 9.12." },
-    "ETH": { "richtung": "flat", "grund": "ETH schwach bei ca. 1.440 USD (-13 % in 7 Tagen), aber negatives Funding zeigt bereits viele Shorts; ohne neue Nachricht kein neuer Short direkt vor Fed und CPI." }
+    "BTC": { "richtung": "flat", "grund": "BTC seitwärts bei ca. 47.400 USD unter dem Widerstand 47.700-48.200 und weit unter der 100-Tage-Linie (ca. 76.000); ETF-Zuflüsse am Montag/Dienstag reichen nicht für einen Long, für einen Short fehlt ein neuer Grund vor der Fed heute Abend." },
+    "ETH": { "richtung": "flat", "grund": "Keine neue ETH-spezifische Nachricht seit gestern; kein Einstieg in eine Richtung wenige Stunden vor Fed (heute 19:00 UTC) und CPI (morgen 13:30 UTC)." }
   },
-  "zusammenfassung": "Markt konsolidiert vor der Fed-Entscheidung (9.12., 19:00 UTC, Erhöhung zu ca. 95 % eingepreist) und den US-Inflationsdaten (10.12.). Leicht positiv: 214 Mio. USD ETF-Zufluss am Montag und Fear & Greed von 6 auf 7; negativ: Optionen zeigen weiter viel Absicherung nach unten. Beide Coins bleiben flat bis nach den Terminen."
+  "zusammenfassung": "Ruhige Nacht vor der Fed-Entscheidung (9.12., 19:00 UTC, Erhöhung auf 4,00-4,25 % zu 92-97 % eingepreist) und den US-Inflationsdaten (10.12.). Leicht positiv: gemeldete ETF-Zuflüsse von ca. 632 Mio. USD seit Wochenbeginn; negativ: Fear & Greed bei 5, Kurs unter Widerstand. Beide Coins bleiben flat bis nach den Terminen."
 }
