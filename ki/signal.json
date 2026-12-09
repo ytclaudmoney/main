@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-09T06:55:00Z",
+  "erstellt": "2026-12-09T18:48:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "BTC seitwärts bei ca. 47.400 USD unter dem Widerstand 47.700-48.200 und weit unter der 100-Tage-Linie (ca. 76.000); ETF-Zuflüsse am Montag/Dienstag reichen nicht für einen Long, für einen Short fehlt ein neuer Grund vor der Fed heute Abend." },
-    "ETH": { "richtung": "flat", "grund": "Keine neue ETH-spezifische Nachricht seit gestern; kein Einstieg in eine Richtung wenige Stunden vor Fed (heute 19:00 UTC) und CPI (morgen 13:30 UTC)." }
+    "BTC": { "richtung": "flat", "grund": "BTC ist vor der Fed um ca. 7,5 % auf rund 50.200-50.900 USD gestiegen und hat den Widerstand 47.700-48.200 überwunden, steht aber direkt unter der nächsten Hürde 51.000-51.600 und weit unter der 100-Tage-Linie (ca. 76.000); einem Tagessprung zehn Minuten vor dem Fed-Entscheid hinterherzukaufen hat ein schlechtes Chance-Risiko-Verhältnis." },
+    "ETH": { "richtung": "flat", "grund": "ETH zog mit BTC um ca. 8 % auf rund 1.500 USD an, ohne eigene neue Nachricht; ETH-ETFs melden weiter Abflüsse, daher kein Einstieg vor Fed (heute 19:00 UTC) und CPI (morgen 13:30 UTC)." }
   },
-  "zusammenfassung": "Ruhige Nacht vor der Fed-Entscheidung (9.12., 19:00 UTC, Erhöhung auf 4,00-4,25 % zu 92-97 % eingepreist) und den US-Inflationsdaten (10.12.). Leicht positiv: gemeldete ETF-Zuflüsse von ca. 632 Mio. USD seit Wochenbeginn; negativ: Fear & Greed bei 5, Kurs unter Widerstand. Beide Coins bleiben flat bis nach den Terminen."
+  "zusammenfassung": "Starke Erholung vor der Fed: BTC +7,6 % auf ca. 50.900 USD, getragen von Short-Liquidationen (ca. 320 Mio. USD) und drei Tagen ETF-Zuflüssen (8.12.: 418 Mio. USD). Die Fed-Erhöhung auf 4,00-4,25 % ist eingepreist, entscheidend sind Statement und Warsh-Pressekonferenz sowie die Inflationsdaten morgen. Beide Coins bleiben flat; ein Long kommt in Frage, wenn BTC nach den Terminen über 51.000-51.600 USD schliesst."
 }
