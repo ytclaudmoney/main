@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-10T06:55:00Z",
+  "erstellt": "2026-12-10T18:55:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "BTC scheiterte nach der Fed-Erhöhung an der Hürde 51.000 USD und fiel auf ca. 48.700 USD zurück; ohne Schluss über 51.000-51.600 und weit unter der 100-Tage-Linie (ca. 76.000) gibt es keinen Long-Grund, und ein Short vor den CPI-Daten (13:30 UTC) trotz ETF-Zuflüssen ist zu riskant." },
-    "ETH": { "richtung": "flat", "grund": "ETH bei ca. 1.477 USD ohne eigene neue Nachricht und ohne Kursbruch; Entscheid nach den CPI-Daten heute 13:30 UTC." }
+    "BTC": { "richtung": "flat", "grund": "BTC fiel nach den CPI-Daten (3,7 % im Jahresvergleich, keine Entlastung für die Fed) auf ca. 47.500 USD und testet die Unterstützung um 47.800; ohne Tagesschluss darunter ist das kein klarer Bruch für einen Short, und weit unter der 100-Tage-Linie gibt es keinen Long-Grund." },
+    "ETH": { "richtung": "flat", "grund": "ETH bei ca. 1.465 USD (-3 % in 24 h) ohne eigene Nachricht und ohne Kursbruch." }
   },
-  "zusammenfassung": "Die Fed erhöhte am 9.12. wie erwartet auf 4,00-4,25 % und hob die Prognose für Ende 2027 auf 4,6 % (zwei weitere Erhöhungen möglich), BTC fiel danach vom Tageshoch ca. 51.000 auf ca. 48.700 USD. Positiv: drei Tage ETF-Zuflüsse von zusammen 809 Mio. USD. Beide Coins bleiben flat bis nach den US-Inflationsdaten heute 13:30 UTC; Long erst bei Schluss über 51.000-51.600 USD."
+  "zusammenfassung": "Die US-Inflation lag im November wie erwartet bei 3,7 % (Kern 2,9 %), die Fed bleibt nach der Erhöhung vom 9.12. auf Straffungskurs, eine weitere Erhöhung im Januar ist möglich. BTC gab vom Hoch bei ca. 51.000 auf ca. 47.500 USD nach, extreme Angst hält an, ETF-Zuflüsse diese Woche aber 809 Mio. USD. Beide Coins bleiben flat; Short erst bei Tagesschluss unter ca. 47.800 USD mit Folgeschwäche, Long erst über 51.000-51.600 USD."
 }
