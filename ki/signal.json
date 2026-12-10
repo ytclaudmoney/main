@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-09T18:48:00Z",
+  "erstellt": "2026-12-10T06:55:00Z",
   "positionen": {
-    "BTC": { "richtung": "flat", "grund": "BTC ist vor der Fed um ca. 7,5 % auf rund 50.200-50.900 USD gestiegen und hat den Widerstand 47.700-48.200 überwunden, steht aber direkt unter der nächsten Hürde 51.000-51.600 und weit unter der 100-Tage-Linie (ca. 76.000); einem Tagessprung zehn Minuten vor dem Fed-Entscheid hinterherzukaufen hat ein schlechtes Chance-Risiko-Verhältnis." },
-    "ETH": { "richtung": "flat", "grund": "ETH zog mit BTC um ca. 8 % auf rund 1.500 USD an, ohne eigene neue Nachricht; ETH-ETFs melden weiter Abflüsse, daher kein Einstieg vor Fed (heute 19:00 UTC) und CPI (morgen 13:30 UTC)." }
+    "BTC": { "richtung": "flat", "grund": "BTC scheiterte nach der Fed-Erhöhung an der Hürde 51.000 USD und fiel auf ca. 48.700 USD zurück; ohne Schluss über 51.000-51.600 und weit unter der 100-Tage-Linie (ca. 76.000) gibt es keinen Long-Grund, und ein Short vor den CPI-Daten (13:30 UTC) trotz ETF-Zuflüssen ist zu riskant." },
+    "ETH": { "richtung": "flat", "grund": "ETH bei ca. 1.477 USD ohne eigene neue Nachricht und ohne Kursbruch; Entscheid nach den CPI-Daten heute 13:30 UTC." }
   },
-  "zusammenfassung": "Starke Erholung vor der Fed: BTC +7,6 % auf ca. 50.900 USD, getragen von Short-Liquidationen (ca. 320 Mio. USD) und drei Tagen ETF-Zuflüssen (8.12.: 418 Mio. USD). Die Fed-Erhöhung auf 4,00-4,25 % ist eingepreist, entscheidend sind Statement und Warsh-Pressekonferenz sowie die Inflationsdaten morgen. Beide Coins bleiben flat; ein Long kommt in Frage, wenn BTC nach den Terminen über 51.000-51.600 USD schliesst."
+  "zusammenfassung": "Die Fed erhöhte am 9.12. wie erwartet auf 4,00-4,25 % und hob die Prognose für Ende 2027 auf 4,6 % (zwei weitere Erhöhungen möglich), BTC fiel danach vom Tageshoch ca. 51.000 auf ca. 48.700 USD. Positiv: drei Tage ETF-Zuflüsse von zusammen 809 Mio. USD. Beide Coins bleiben flat bis nach den US-Inflationsdaten heute 13:30 UTC; Long erst bei Schluss über 51.000-51.600 USD."
 }
