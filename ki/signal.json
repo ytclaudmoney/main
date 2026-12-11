@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "erstellt": "2026-12-11T06:55:00Z",
+  "erstellt": "2026-12-11T18:55:00Z",
   "positionen": {
-    "BTC": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 6, "grund": "Tagesschluss am 10.12. bei ca. 46.900 USD unter der Unterstützung 47.000-47.800 mit Folgeschwäche auf ca. 46.600 USD, nach falkenhafter Fed, CPI ohne Entlastung, ca. -3 % an den US-Börsen und Ende der ETF-Zuflussserie; klein wegen extremer Angst und Squeeze-Gefahr." },
-    "ETH": { "richtung": "flat", "grund": "ETH bei ca. 1.444 USD (-2 bis -3 % in 24 h) hält sich besser als BTC, Spot-ETH-ETFs mit Zufluss von 19 Mio. USD am 10.12., kein eigener Kursbruch." }
+    "BTC": { "richtung": "short", "anteil": 0.15, "stopp_prozent": 6, "grund": "Halten: BTC fiel zum US-Start auf ca. 45.620 USD und bleibt unter dem realisierten Preis (ca. 51.400) und weit unter der 100-Tage-Linie; Markt preist zu 73,5 % eine weitere Fed-Erhöhung im Januar ein, kein Kursbruch nach oben." },
+    "ETH": { "richtung": "flat", "grund": "Halten: ETH bei ca. 1.449 USD hält sich relativ besser als BTC, kein eigener Bruch und kein klarer Grund für eine Position." }
   },
-  "zusammenfassung": "Die gestern genannte Short-Bedingung ist erfüllt: BTC schloss den 10.12. unter ca. 47.800 USD und fiel über Nacht weiter auf ca. 46.600 USD (-4 % in 24 h, -10 % in 7 Tagen). Fed-Erhöhung und Zinsprognose 4,6 % für Ende 2027, CPI ohne Entlastung und schwache US-Aktien belasten, die BTC-ETF-Zuflussserie endete mit -41 Mio. USD. Wegen Fear & Greed 4 und negativem Funding nur ein kleiner BTC-Short mit Stopp über dem Widerstand 48.500; ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. Der BTC-Short von heute Morgen (Einstieg ca. 46.600) liegt leicht im Plus: BTC testete nach dem KI-/Tech-Ausverkauf (Nasdaq -3 % am Donnerstag) die Unterstützung bei 45.000-45.600 und erholte sich am Nachmittag mit der Nasdaq nur leicht. Stopp bleibt bei ca. 49.400 USD über dem Widerstand 48.500; ETH bleibt flat."
 }
