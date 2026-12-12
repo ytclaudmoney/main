@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-12T06:58:00Z",
+  "erstellt": "2026-12-12T18:50:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 6,
-      "grund": "Halten: BTC erholte sich über Nacht nur leicht auf ca. 47.500 USD, bleibt unter dem Widerstand 48.000-48.500 und weit unter der 100-Tage-Linie; Fear & Greed 4-5, kein Kursbruch nach oben."
+      "grund": "Halten: BTC tagsüber bei ca. 47.700 USD (+1,7 %), weiter unter dem Widerstand 48.000-50.000 und weit unter der 100-Tage-Linie; kein Kursbruch nach oben, Fear & Greed 7."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.460 USD seitwärts (+0,8 % in 24 h), kein eigener Bruch und keine neue Nachricht."
+      "grund": "Halten: ETH bei ca. 1.465 USD seitwärts, kein eigener Bruch und keine neue Nachricht."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. Der BTC-Short (Einstieg ca. 46.600) liegt nach der Nacht-Erholung um ca. 2 % im Minus, der Stopp bei ca. 49.400 USD über dem Widerstand 48.500 bleibt. Neue Nachrichten (Ledger-Taproot-Fehler, TD Cowen senkt Kursziel um 35 %) sind eher belastend; ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. Ruhiger Samstag mit kleiner Erholung: BTC um ca. 47.700 USD, der Short (Einstieg ca. 46.600) liegt ca. 2-2,5 % im Minus, Stopp bei ca. 49.400 USD unter dem Widerstand 49.956 bleibt. ETF-Zuflüsse diese Woche (ca. 768 Mio. USD) sind das Hauptrisiko für den Short, aber noch kein Kursbruch; ETH bleibt flat."
 }
