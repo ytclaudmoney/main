@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-13T06:55:00Z",
+  "erstellt": "2026-12-13T18:52:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 6,
-      "grund": "Halten: BTC über Nacht auf ca. 48.400 USD erholt (+1,5-2 %), aber weiter unter dem Widerstand 48.500-50.000 und weit unter der 100-Tage-Linie; ETF-Abfluss von 197 Mio. USD am Freitag, kein Kursbruch nach oben."
+      "grund": "Halten: Die Sonntags-Erholung bis ca. 48.750 USD wurde abverkauft, BTC liegt um 16:35 UTC bei ca. 47.670 USD unter dem Widerstand 48.500-50.000 und weit unter der 100-Tage-Linie; kein Kursbruch nach oben, keine neue Nachricht."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.487 USD seitwärts, kein eigener Bruch und keine neue Nachricht."
+      "grund": "Halten: ETH bei ca. 1.475 USD seitwärts, kein eigener Bruch und keine neue Nachricht."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. Dünner Sonntagshandel mit kleiner Erholung: BTC um ca. 48.400 USD, der Short (Einstieg ca. 46.600) liegt ca. 4 % im Minus, Stopp bei ca. 49.400 USD begrenzt den Verlust. Gegen den Short sprechen Short-Liquidationen und sinkende Verkäufe kurzfristiger Halter, für ihn die ETF-Abflüsse Do/Fr und die fehlende Rückeroberung von 50.000 USD; ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. BTC verlor das Wochenhoch von ca. 48.750 USD wieder und notiert um ca. 47.670 USD; der Short (Einstieg ca. 46.600) liegt ca. 2 % im Minus, der Stopp bei ca. 49.400 USD begrenzt den Verlust. Gegen den Short spricht ein wahrscheinlicher Wochenschluss über 46.500 USD (Ende der Verlustserie) und die positive ETF-Woche, für ihn die Abflüsse Do/Fr und der klare Abwärtstrend; ETH bleibt flat."
 }
