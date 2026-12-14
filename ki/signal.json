@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-14T06:55:00Z",
+  "erstellt": "2026-12-14T18:50:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 6,
-      "grund": "Halten: Der grüne Wochenschluss bei ca. 47.570 USD beendet zwar die Verlustserie, BTC fiel aber über Nacht auf ca. 47.200 USD zurück, bleibt unter dem Widerstand 48.700-50.000 und weit unter der 100-Tage-Linie; kein Kursbruch nach oben."
+      "grund": "Halten: BTC fiel am Montag unter 47.000 USD auf ca. 46.600 USD, Fed-Vertreter Musalem signalisiert weitere Erhöhungen, kein Kursbruch nach oben und weit unter der 100-Tage-Linie."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH um ca. 1.480 USD seitwärts, kein eigener Bruch und keine neue Nachricht."
+      "grund": "Halten: ETH um ca. 1.440-1.450 USD seitwärts, Ether-ETFs mit elfter Abflusswoche, aber kein eigener Kursbruch."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. BTC beendete mit einem Wochenschluss von ca. 47.570 USD die Serie von neun Verlustwochen, gab den Sonntagsanstieg auf 48.700 aber wieder ab und notiert um 04:50 UTC bei ca. 47.200 USD bei extremer Angst (Fear & Greed 6) und leicht negativem Funding. Der Short (Einstieg ca. 46.600) liegt ca. 1 % im Minus, der Stopp bei ca. 49.400 USD begrenzt das Risiko eines Squeezes; ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. BTC gab nach dem Ende der Verlustserie wieder nach und notiert um 18:20 UTC bei ca. 46.600 USD (-2,7 % in 24 h) bei extremer Angst (Fear & Greed 6); die Fed bleibt restriktiv, US-Erzeugerpreise folgen am 15.12. Der Short (Einstieg ca. 46.600) liegt etwa bei null, der Stopp bei ca. 49.400 USD begrenzt das Squeeze-Risiko; ETH bleibt flat."
 }
