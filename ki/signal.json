@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-15T06:55:00Z",
+  "erstellt": "2026-12-15T18:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
-      "stopp_prozent": 3,
-      "grund": "Halten, Stopp enger: BTC fiel über Nacht um ca. 6 % auf ca. 44.400 USD (stärkerer Dollar, Long-Liquidationen); der Short liegt ca. 4-5 % im Gewinn, ein Stopp bei ca. 48.000 USD begrenzt das Squeeze-Risiko."
+      "stopp_prozent": 2,
+      "grund": "Halten, Stopp enger: BTC erholte sich nach dem Tagestief bei ca. 43.950 USD auf ca. 45.600 USD (18:11 UTC); der Short (Einstieg ca. 46.600) liegt noch ca. 2 % im Gewinn, ein Stopp bei ca. 47.500 USD begrenzt das Squeeze-Risiko."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH fiel um ca. 7 % auf ca. 1.370 USD, liegt aber noch über dem Tief vom 5.12. (ca. 1.313 USD); ein neuer Short nach dem Abverkauf bei extremer Angst ist squeeze-anfällig."
+      "grund": "Halten: ETH bei ca. 1.390-1.410 USD über dem Tief vom 5.12. (ca. 1.313 USD), kein neuer Bruch; Short nach dem Abverkauf bei Fear & Greed 5 ist squeeze-anfällig."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. Über Nacht neuer Abverkauf: BTC ca. 44.400 USD (-6 % in 24 h), ETH ca. 1.370 USD (-7 %), getrieben von stärkerem Dollar (DXY ca. 105,9), schwachen Aktien und ca. 334 Mio. USD Long-Liquidationen. Der BTC-Short (Einstieg ca. 46.600) bleibt, Stopp von 6 auf 3 % ab Einstieg enger gezogen; ETH bleibt flat. Heute folgen die US-Erzeugerpreise."
+  "zusammenfassung": "Keine Richtungsänderung. BTC fiel am Morgen bis ca. 43.950 USD (Aktienschwäche, ETF-Abflüsse 289 Mio. USD am Montag, Long-Liquidationen) und erholte sich nach etwas heisseren US-Erzeugerpreisen (-0,1 % statt -0,2 %) auf ca. 45.600 USD. Der BTC-Short bleibt, Stopp von 3 auf 2 % ab Einstieg enger gezogen; ETH bleibt flat."
 }
