@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-15T18:55:00Z",
+  "erstellt": "2026-12-16T06:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten, Stopp enger: BTC erholte sich nach dem Tagestief bei ca. 43.950 USD auf ca. 45.600 USD (18:11 UTC); der Short (Einstieg ca. 46.600) liegt noch ca. 2 % im Gewinn, ein Stopp bei ca. 47.500 USD begrenzt das Squeeze-Risiko."
+      "grund": "Halten: BTC bei ca. 44.600-44.800 USD unter dem Widerstand 45.200-45.800, Stopp bei ca. 47.500 USD nicht erreicht (Hoch seit gestern ca. 45.900); falkenhafte Fed-Signale und ETF-Abflüsse stützen den Short (Einstieg ca. 46.600, ca. +4 %)."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.390-1.410 USD über dem Tief vom 5.12. (ca. 1.313 USD), kein neuer Bruch; Short nach dem Abverkauf bei Fear & Greed 5 ist squeeze-anfällig."
+      "grund": "Halten: ETH bei ca. 1.380-1.390 USD über dem Tief vom 5.12. (ca. 1.313 USD), kein neuer Bruch; ein Short bei Fear & Greed 6 ist squeeze-anfällig."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. BTC fiel am Morgen bis ca. 43.950 USD (Aktienschwäche, ETF-Abflüsse 289 Mio. USD am Montag, Long-Liquidationen) und erholte sich nach etwas heisseren US-Erzeugerpreisen (-0,1 % statt -0,2 %) auf ca. 45.600 USD. Der BTC-Short bleibt, Stopp von 3 auf 2 % ab Einstieg enger gezogen; ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. Die Kern-Erzeugerpreise stiegen im November um 0,4 % statt 0,2 %, NY-Fed-Präsident Williams hält weitere Straffungen 2027 für möglich, US-Aktien fielen deutlich und BTC-ETFs verloren am Montag 289 Mio. USD. BTC-Short bleibt mit Stopp 2 % ab Einstieg, ETH bleibt flat."
 }
