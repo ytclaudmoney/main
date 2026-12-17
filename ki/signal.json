@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-17T06:50:09Z",
+  "erstellt": "2026-12-17T18:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: Rückprall von ca. 42.500 auf ca. 45.000-45.400 USD ohne neue positive Nachricht, Widerstand 45.200-45.800 noch nicht gebrochen, fünfter ETF-Abflusstag in Folge (-281,6 Mio. am 16.12.); Short seit ca. 46.600 rund +3 %, Stopp ca. 47.500 begrenzt einen Squeeze."
+      "grund": "Halten: Der Anstieg bis ca. 46.250 USD kam laut Daten vor allem aus Short-Liquidationen, nicht aus neuer Nachfrage; ECB erhöhte, BoJ folgt morgen, ETF-Abflüsse fünf Tage in Folge. Short seit ca. 46.600 noch leicht im Plus, Stopp ca. 47.500 begrenzt den Verlust auf ca. -2 %."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH erholte sich auf ca. 1.400 USD, das Tief vom 5.12. (ca. 1.313) wurde nicht klar gebrochen, also kein Short-Grund; kein Long-Grund im Abwärtstrend."
+      "grund": "Halten: ETH sprang mit Short-Eindeckungen um ca. 10 % auf ca. 1.460-1.490 USD; kein Long-Grund im Abwärtstrend, und ein Short direkt nach dem Squeeze hat ein schlechtes Chance-Risiko-Verhältnis."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. BTC fiel über Nacht bis ca. 42.500 USD und erholte sich dann um rund 6 % auf ca. 45.000 USD, getragen von Short-Eindeckungen und Wal-Käufen, aber ohne neue Nachricht; US-Spot-BTC-ETFs verloren den fünften Tag in Folge. Der BTC-Short bleibt mit Stopp bei ca. 47.500 USD, ETH bleibt flat. Termine: EZB und BoE heute, BoJ und Optionsverfall morgen."
+  "zusammenfassung": "Keine Richtungsänderung. BTC stieg heute um ca. 5-6 % auf bis zu ca. 46.250 USD und kratzte damit kurz über dem Widerstand 45.200-45.800, getrieben von rund 375 Mio. USD Short-Liquidationen und einer Chip-Rally; ein Tagesschluss darüber steht aus. ECB erhöhte auf 2,75 %, BoE hielt 4 % (5:4), BoJ und Optionsverfall kommen morgen. BTC-Short bleibt mit Stopp ca. 47.500 USD, ETH bleibt flat."
 }
