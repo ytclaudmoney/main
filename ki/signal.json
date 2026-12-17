@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-16T18:52:00Z",
+  "erstellt": "2026-12-17T06:50:09Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: BTC fiel unter 43.000 USD (ca. 42.600-42.900), Dollar-Index auf Zyklushoch 106,24, vier Tage ETF-Abflüsse (zusammen ca. 778 Mio. USD); Short seit ca. 46.600 rund +8 %, Stopp bei ca. 47.500 USD weit weg."
+      "grund": "Halten: Rückprall von ca. 42.500 auf ca. 45.000-45.400 USD ohne neue positive Nachricht, Widerstand 45.200-45.800 noch nicht gebrochen, fünfter ETF-Abflusstag in Folge (-281,6 Mio. am 16.12.); Short seit ca. 46.600 rund +3 %, Stopp ca. 47.500 begrenzt einen Squeeze."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH fiel auf ca. 1.308 USD und damit nur knapp unter das Tief vom 5.12. (ca. 1.313), noch kein klarer Bruch; ETH-ETFs hatten Zuflüsse und Fear & Greed 6 macht einen neuen Short squeeze-anfällig."
+      "grund": "Halten: ETH erholte sich auf ca. 1.400 USD, das Tief vom 5.12. (ca. 1.313) wurde nicht klar gebrochen, also kein Short-Grund; kein Long-Grund im Abwärtstrend."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. Der Abverkauf ging weiter: Dollar auf Zyklushoch, US-Spot-BTC-ETFs vier Tage im Minus, CME sieht ca. 82 % für eine Fed-Erhöhung im Januar, US-Einzelhandel stagnierte im November. Der BTC-Short bleibt, ETH bleibt flat, bis ein klarer Bruch unter ca. 1.300 USD bestätigt ist."
+  "zusammenfassung": "Keine Richtungsänderung. BTC fiel über Nacht bis ca. 42.500 USD und erholte sich dann um rund 6 % auf ca. 45.000 USD, getragen von Short-Eindeckungen und Wal-Käufen, aber ohne neue Nachricht; US-Spot-BTC-ETFs verloren den fünften Tag in Folge. Der BTC-Short bleibt mit Stopp bei ca. 47.500 USD, ETH bleibt flat. Termine: EZB und BoE heute, BoJ und Optionsverfall morgen."
 }
