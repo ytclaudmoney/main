@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-18T06:58:00Z",
+  "erstellt": "2026-12-18T19:58:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: Der Squeeze endete gestern bei ca. 46.290 USD unter dem Stopp (ca. 47.500), BTC fiel bis 06:00 UTC zurück auf ca. 44.840 USD; die BoJ erhöhte wie erwartet auf 1,5 %, der Dollar bleibt stark. Short seit ca. 46.600 rund +4 %."
+      "grund": "Halten: BTC pendelt unter dem Widerstand 46.000 USD (Hoch Do 46.447, Tief Fr 43.849, um 16:30 UTC ca. 45.600); sechster ETF-Abflusstag in Folge und starker Dollar sprechen weiter für den Short, Stopp ca. 47.500 nicht erreicht."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH hielt den Squeeze-Gewinn bei ca. 1.430 USD (+2 % in 24 h); kein Long-Grund im Abwärtstrend und kein neuer Bruch nach unten für einen Short."
+      "grund": "Halten: ETH hält dank ETF-Zuflüssen und Short-Squeeze ca. 1.430-1.500 USD, scheiterte aber an 1.500; kein Long-Grund im Abwärtstrend und kein Bruch unter 1.400 für einen Short."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. Der von Short-Liquidationen getriebene Anstieg auf ca. 46.290 USD hielt nicht, BTC liegt wieder unter dem Widerstand 45.200-45.800 USD bei ca. 44.840 USD. Die Bank of Japan erhöhte über Nacht wie erwartet auf 1,5 % (7:2), der Dollar-Index steht bei ca. 106. BTC-Short bleibt mit Stopp ca. 47.500 USD, ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. BTC fiel am Freitag bis ca. 43.849 USD und erholte sich wieder auf ca. 45.600 USD, bleibt aber unter dem Widerstand 46.000 USD; US-Spot-BTC-ETFs verloren den sechsten Tag in Folge, Fear & Greed 8. ETH-ETFs hatten Zuflüsse, ETH bleibt trotzdem unter 1.500 USD. BTC-Short mit Stopp ca. 47.500 USD halten, ETH flat."
 }
