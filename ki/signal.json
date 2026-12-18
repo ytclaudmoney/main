@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-17T18:55:00Z",
+  "erstellt": "2026-12-18T06:58:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: Der Anstieg bis ca. 46.250 USD kam laut Daten vor allem aus Short-Liquidationen, nicht aus neuer Nachfrage; ECB erhöhte, BoJ folgt morgen, ETF-Abflüsse fünf Tage in Folge. Short seit ca. 46.600 noch leicht im Plus, Stopp ca. 47.500 begrenzt den Verlust auf ca. -2 %."
+      "grund": "Halten: Der Squeeze endete gestern bei ca. 46.290 USD unter dem Stopp (ca. 47.500), BTC fiel bis 06:00 UTC zurück auf ca. 44.840 USD; die BoJ erhöhte wie erwartet auf 1,5 %, der Dollar bleibt stark. Short seit ca. 46.600 rund +4 %."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH sprang mit Short-Eindeckungen um ca. 10 % auf ca. 1.460-1.490 USD; kein Long-Grund im Abwärtstrend, und ein Short direkt nach dem Squeeze hat ein schlechtes Chance-Risiko-Verhältnis."
+      "grund": "Halten: ETH hielt den Squeeze-Gewinn bei ca. 1.430 USD (+2 % in 24 h); kein Long-Grund im Abwärtstrend und kein neuer Bruch nach unten für einen Short."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. BTC stieg heute um ca. 5-6 % auf bis zu ca. 46.250 USD und kratzte damit kurz über dem Widerstand 45.200-45.800, getrieben von rund 375 Mio. USD Short-Liquidationen und einer Chip-Rally; ein Tagesschluss darüber steht aus. ECB erhöhte auf 2,75 %, BoE hielt 4 % (5:4), BoJ und Optionsverfall kommen morgen. BTC-Short bleibt mit Stopp ca. 47.500 USD, ETH bleibt flat."
+  "zusammenfassung": "Keine Richtungsänderung. Der von Short-Liquidationen getriebene Anstieg auf ca. 46.290 USD hielt nicht, BTC liegt wieder unter dem Widerstand 45.200-45.800 USD bei ca. 44.840 USD. Die Bank of Japan erhöhte über Nacht wie erwartet auf 1,5 % (7:2), der Dollar-Index steht bei ca. 106. BTC-Short bleibt mit Stopp ca. 47.500 USD, ETH bleibt flat."
 }
