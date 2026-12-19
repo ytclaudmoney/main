@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-18T19:58:00Z",
+  "erstellt": "2026-12-19T06:50:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: BTC pendelt unter dem Widerstand 46.000 USD (Hoch Do 46.447, Tief Fr 43.849, um 16:30 UTC ca. 45.600); sechster ETF-Abflusstag in Folge und starker Dollar sprechen weiter für den Short, Stopp ca. 47.500 nicht erreicht."
+      "grund": "Halten: BTC stieg über Nacht bis ca. 47.279 USD (06:00 UTC ca. 47.100), aber nur squeeze- und walgetrieben bei tiefem Volumen und ohne Tagesschluss über dem Widerstand 46.455; der Stopp bei ca. 47.500 begrenzt den Verlust auf ca. -2 %."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH hält dank ETF-Zuflüssen und Short-Squeeze ca. 1.430-1.500 USD, scheiterte aber an 1.500; kein Long-Grund im Abwärtstrend und kein Bruch unter 1.400 für einen Short."
+      "grund": "Halten: ETH schloss Freitag über 1.500 (1.514) und steht bei ca. 1.567, aber nach +9,5 % durch Short-Liquidationen, weit unter der 100-Tage-Linie und bei extremer Angst ist ein Long-Einstieg jetzt schlechtes Chance-Risiko."
     }
   },
-  "zusammenfassung": "Keine Richtungsänderung. BTC fiel am Freitag bis ca. 43.849 USD und erholte sich wieder auf ca. 45.600 USD, bleibt aber unter dem Widerstand 46.000 USD; US-Spot-BTC-ETFs verloren den sechsten Tag in Folge, Fear & Greed 8. ETH-ETFs hatten Zuflüsse, ETH bleibt trotzdem unter 1.500 USD. BTC-Short mit Stopp ca. 47.500 USD halten, ETH flat."
+  "zusammenfassung": "Breite Wochenend-Erholung: BTC +5 % auf ca. 47.100 USD, ETH +9,5 % auf ca. 1.567 USD, Fear & Greed von 8 auf 12, ETH-ETFs zweiter Zuflusstag (+43 Mio. USD). Als Treiber nennen Quellen nur Walbewegungen und Short-Liquidationen bei unterdurchschnittlichem Volumen, keine neue Nachricht. BTC-Short (Einstieg ca. 46.600, jetzt ca. -1 %) bleibt, der Stopp bei ca. 47.500 USD entscheidet; ETH flat."
 }
