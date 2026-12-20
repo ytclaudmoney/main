@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-19T18:55:00Z",
+  "erstellt": "2026-12-20T06:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: BTC hält sich tagsüber bei ca. 47.100–47.300 USD (Hoch ca. 47.445), unter dem Widerstand 47.800–48.000; das Ende der ETF-Abflussserie ist mit +12,6 Mio. USD klein, und der Stopp bei ca. 47.500 begrenzt den Verlust auf ca. -2 %."
+      "grund": "Halten: Die Erholung scheiterte unter dem Widerstand 47.800–48.000 (Hoch ca. 47.440, Stopp bei ca. 47.500 nicht erreicht), BTC fiel über Nacht auf ca. 46.400–46.500 USD (-1,2 %), der Short (Einstieg ca. 46.600) liegt etwa bei null."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.560 USD nach +10 % durch Short-Liquidationen, ohne genannten Auslöser und weit unter der 100-Tage-Linie; ein Long-Einstieg nach dem Sprung hat schlechtes Chance-Risiko."
+      "grund": "Halten: ETH bei ca. 1.545 USD (-1,1 %) nach dem liquidationsgetriebenen Sprung, weit unter der 100-Tage-Linie, kein Auslöser für einen Einstieg."
     }
   },
-  "zusammenfassung": "Die Wochenend-Erholung hielt tagsüber: BTC ca. 47.200 USD, ETH ca. 1.560 USD, Fear & Greed 12 (erstmals seit 14 Tagen zweistellig), US-Spot-BTC-ETFs am Freitag erstmals seit 9.12. mit Zufluss (+12,6 Mio. USD), ETH-ETFs drei Zuflusstage. Treiber bleiben Short-Liquidationen bei sinkendem Volumen und Rekord-Open-Interest. Kein klarer Ausbruch: BTC-Short (Einstieg ca. 46.600, jetzt ca. -1,3 %) bleibt, der enge Stopp bei ca. 47.500 USD entscheidet; ETH flat."
+  "zusammenfassung": "Die Wochenend-Erholung lief am Samstag bei ca. 47.440 USD aus, ohne den Widerstand 47.800–48.000 zu brechen; am Sonntagmorgen stehen BTC bei ca. 46.400–46.500 und ETH bei ca. 1.545 USD (je ca. -1,2 %). On-Chain bleibt der Verkaufsdruck hoch (SOPR seit 18 Tagen unter 1, Börsenzuflüsse +68 % ggü. November), der ETF-Zufluss vom Freitag war mit +12,6 Mio. USD klein, Fear & Greed 12. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: Strategy-8-K am Montag, PCE am Mittwoch."
 }
