@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-20T06:55:00Z",
+  "erstellt": "2026-12-20T18:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: Die Erholung scheiterte unter dem Widerstand 47.800–48.000 (Hoch ca. 47.440, Stopp bei ca. 47.500 nicht erreicht), BTC fiel über Nacht auf ca. 46.400–46.500 USD (-1,2 %), der Short (Einstieg ca. 46.600) liegt etwa bei null."
+      "grund": "Halten: BTC scheiterte erneut unter 47.500 (Tageshoch ca. 47.380–47.450, Stopp bei ca. 47.500 nicht erreicht), Tagestief ca. 45.900, um 16:43 UTC ca. 46.500 USD; der Short (Einstieg ca. 46.600) liegt etwa bei null."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.545 USD (-1,1 %) nach dem liquidationsgetriebenen Sprung, weit unter der 100-Tage-Linie, kein Auslöser für einen Einstieg."
+      "grund": "Halten: ETH bei ca. 1.525–1.545 USD (ca. -2 %), weit unter der 100-Tage-Linie, kein Auslöser für einen Einstieg."
     }
   },
-  "zusammenfassung": "Die Wochenend-Erholung lief am Samstag bei ca. 47.440 USD aus, ohne den Widerstand 47.800–48.000 zu brechen; am Sonntagmorgen stehen BTC bei ca. 46.400–46.500 und ETH bei ca. 1.545 USD (je ca. -1,2 %). On-Chain bleibt der Verkaufsdruck hoch (SOPR seit 18 Tagen unter 1, Börsenzuflüsse +68 % ggü. November), der ETF-Zufluss vom Freitag war mit +12,6 Mio. USD klein, Fear & Greed 12. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: Strategy-8-K am Montag, PCE am Mittwoch."
+  "zusammenfassung": "BTC fiel am Sonntag bis ca. 45.900 USD und steht am Abend bei ca. 46.500 USD, rund 2 % unter dem Wochenstart (47.568); ein OpenAI-Mathepapier und ein Tsinghua-Preprint zu elliptischen Kurven weckten erneut Sicherheitssorgen, obwohl beide keinen Angriff auf Bitcoin-Signaturen zeigen. Fear & Greed 13, Funding nahe null, Dollar-Index nahe 21-Monats-Hoch, Fed-Erhöhung im Januar zu ca. 85 % eingepreist. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: Strategy-8-K am Montag, PCE am Mittwoch, grosser Optionsverfall am 25.12."
 }
