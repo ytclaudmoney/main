@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-21T06:55:00Z",
+  "erstellt": "2026-12-21T18:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: BTC fiel über Nacht auf ca. 45.750–46.000 USD (24-h-Spanne ca. 45.460–47.280), der Stopp bei ca. 47.500 wurde nicht erreicht; der Short (Einstieg ca. 46.600) liegt ca. 1,5 % im Plus."
+      "grund": "Halten: BTC fiel tagsüber auf ca. 45.100 USD (-3,1 % in 24 h, Tagestief ca. 44.600), der Short (Einstieg ca. 46.600) liegt ca. 3 % im Plus, Stopp bei ca. 47.500 bleibt."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.510–1.540 USD (ca. -1,5 bis -2,5 %), weit unter der 100-Tage-Linie, kein Auslöser für einen Einstieg."
+      "grund": "Halten: ETH bei ca. 1.477 USD (-4,1 % in 24 h), weit unter der 100-Tage-Linie, aber kein neuer Auslöser für einen Short-Einstieg so kurz vor PCE und Optionsverfall."
     }
   },
-  "zusammenfassung": "BTC startet schwach in die Woche: ca. 45.750–46.000 USD am Montagmorgen, die Wochenend-Erholung scheiterte erneut unter 47.500. Fear & Greed 14, Fed-Erhöhungen werden weiter eingepreist (Musalem, 10-jährige US-Rendite nahe 5 %), Tankerangriffe im Nahen Osten treiben den Ölpreis. BTC-Short mit engem Stopp bleibt, ETH flat; Termine: Strategy-8-K heute, PCE am Mittwoch, Optionsverfall am 25.12."
+  "zusammenfassung": "Der Montag bestätigt die Schwäche: BTC ca. 45.100 USD, ETH ca. 1.477 USD, die Wochenend-Erholung (Hoch ca. 47.440) ist ganz abgegeben. Belastend bleiben ETF-Abflüsse von ca. 902 Mio. USD letzte Woche und die Sorge vor weiteren Fed-Erhöhungen; Strategys Kauf von 1.500 BTC stützt kaum. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: PCE/BIP am Mittwoch, Optionsverfall am 25.12."
 }
