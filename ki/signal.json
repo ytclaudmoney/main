@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-20T18:55:00Z",
+  "erstellt": "2026-12-21T06:55:00Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: BTC scheiterte erneut unter 47.500 (Tageshoch ca. 47.380–47.450, Stopp bei ca. 47.500 nicht erreicht), Tagestief ca. 45.900, um 16:43 UTC ca. 46.500 USD; der Short (Einstieg ca. 46.600) liegt etwa bei null."
+      "grund": "Halten: BTC fiel über Nacht auf ca. 45.750–46.000 USD (24-h-Spanne ca. 45.460–47.280), der Stopp bei ca. 47.500 wurde nicht erreicht; der Short (Einstieg ca. 46.600) liegt ca. 1,5 % im Plus."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH bei ca. 1.525–1.545 USD (ca. -2 %), weit unter der 100-Tage-Linie, kein Auslöser für einen Einstieg."
+      "grund": "Halten: ETH bei ca. 1.510–1.540 USD (ca. -1,5 bis -2,5 %), weit unter der 100-Tage-Linie, kein Auslöser für einen Einstieg."
     }
   },
-  "zusammenfassung": "BTC fiel am Sonntag bis ca. 45.900 USD und steht am Abend bei ca. 46.500 USD, rund 2 % unter dem Wochenstart (47.568); ein OpenAI-Mathepapier und ein Tsinghua-Preprint zu elliptischen Kurven weckten erneut Sicherheitssorgen, obwohl beide keinen Angriff auf Bitcoin-Signaturen zeigen. Fear & Greed 13, Funding nahe null, Dollar-Index nahe 21-Monats-Hoch, Fed-Erhöhung im Januar zu ca. 85 % eingepreist. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: Strategy-8-K am Montag, PCE am Mittwoch, grosser Optionsverfall am 25.12."
+  "zusammenfassung": "BTC startet schwach in die Woche: ca. 45.750–46.000 USD am Montagmorgen, die Wochenend-Erholung scheiterte erneut unter 47.500. Fear & Greed 14, Fed-Erhöhungen werden weiter eingepreist (Musalem, 10-jährige US-Rendite nahe 5 %), Tankerangriffe im Nahen Osten treiben den Ölpreis. BTC-Short mit engem Stopp bleibt, ETH flat; Termine: Strategy-8-K heute, PCE am Mittwoch, Optionsverfall am 25.12."
 }
