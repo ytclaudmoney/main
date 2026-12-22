@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "erstellt": "2026-12-22T06:50:15Z",
+  "erstellt": "2026-12-22T18:50:23Z",
   "positionen": {
     "BTC": {
       "richtung": "short",
       "anteil": 0.15,
       "stopp_prozent": 2,
-      "grund": "Halten: BTC ca. 44.800 USD, am Montag wieder 216,6 Mio. USD ETF-Abfluss; der Short (Einstieg ca. 46.600) liegt ca. 4 % im Plus, Stopp bei ca. 47.500 bleibt."
+      "grund": "Halten: BTC ca. 45.300 USD, Erholung blieb unter 46.000 USD, BTC-ETFs mit Abflüssen; der Short (Einstieg ca. 46.600) liegt ca. 3 % im Plus, Stopp bei ca. 47.500 bleibt."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH ca. 1.460 USD (-3,4 % in 24 h), schwach, aber über der Unterstützung bei ca. 1.450 und ohne neuen Auslöser einen Tag vor PCE."
+      "grund": "Halten: ETH ca. 1.470 USD, hält die Unterstützung bei 1.450 und hat drei Tage ETF-Zuflüsse, aber kein Ausbruch und morgen PCE."
     }
   },
-  "zusammenfassung": "Der Markt bleibt schwach: BTC ca. 44.800 USD, ETH ca. 1.460 USD, Fear & Greed 12. US-Spot-BTC-ETFs verloren am Montag 216,6 Mio. USD, US-Renditen über 5 % und Fed-Sorgen belasten. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: PCE/BIP am 23.12. um 13:30 UTC, Optionsverfall am 25.12."
+  "zusammenfassung": "Seitwärts auf tiefem Niveau: BTC ca. 45.300 USD, ETH ca. 1.470 USD, Fear & Greed 12. BTC-ETFs verloren am Montag 216,7 Mio. USD, ETH-ETFs gewannen 26,6 Mio. USD. BTC-Short mit engem Stopp bleibt, ETH flat; nächste Termine: PCE/BIP am 23.12. um 13:30 UTC, Optionsverfall am 25.12."
 }
