@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "erstellt": "2026-12-23T18:50:17Z",
+  "erstellt": "2026-12-24T06:50:29Z",
   "positionen": {
     "BTC": {
       "richtung": "flat",
-      "grund": "Halten: PCE mit 3,8 % leicht über Erwartung, BTC fiel nur auf ca. 46.400 und stand danach bei ca. 46.750 USD; kein Kursbruch, am 25.12. grosser Optionsverfall."
+      "grund": "Halten: BTC ca. 47.700 USD, Erholung über Nacht, aber weiter unter dem 20-Tage-Schnitt (ca. 48.400) und unter 49.500 USD; am 25.12. grosser Optionsverfall."
     },
     "ETH": {
       "richtung": "flat",
-      "grund": "Halten: ETH ca. 1.510 USD, dreimal bei 1.585-1.590 abgewiesen, aber über der Unterstützung 1.493; kein klarer Auslöser."
+      "grund": "Halten: ETH ca. 1.543 USD, knapp über dem 20-Tage-Schnitt, aber kein Ausbruch über 1.590 USD; ETH-ETFs zweiter Abflusstag in Folge."
     }
   },
-  "zusammenfassung": "Die Quanten-Erleichterungsrallye scheiterte unter 50.000 USD und die US-Inflation (PCE 3,8 %) kam leicht höher als erwartet. BTC ca. 46.750 USD, ETH ca. 1.510 USD, Fear & Greed 10. Beide Coins bleiben flat: weder Ausbruch über 49.500 noch Bruch unter 45.000 USD, dazu dünner Feiertagshandel und Optionsverfall am 25.12."
+  "zusammenfassung": "BTC erholte sich nach den US-Daten auf ca. 47.700 USD, ETH auf ca. 1.543 USD, Fear & Greed 13. Die BTC-ETFs hatten am 23.12. einen kleinen Zufluss (+19,8 Mio. USD), ETH-ETFs Abflüsse. Weder Ausbruch über 49.500 noch Bruch unter 45.000 USD, dazu dünner Feiertagshandel und Optionsverfall am 25.12.: beide Coins bleiben flat."
 }
